@@ -1,7 +1,14 @@
 {% extends "base.html" %}
 {% block title %}Alerts · Operations Portal{% endblock %}
 {% block content %}
-<h1 class="h3 mb-3">Alerts</h1>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Alerts</h1>
+  {% if auto_remediation_enabled %}
+    <span class="badge text-bg-success">Auto-remediation enabled</span>
+  {% else %}
+    <span class="badge text-bg-secondary">Auto-remediation disabled</span>
+  {% endif %}
+</div>
 <form class="row g-2 mb-3" method="get">
   <div class="col-auto">
     <select class="form-select" name="severity">
@@ -28,7 +35,7 @@
     </thead>
     <tbody>
       {% for alert in alerts %}
-        <tr>
+        <tr id="alert-{{ alert.id }}">
           <td>{% if alert.server %}<a href="{{ url_for('servers.detail', server_id=alert.server.id) }}">{{ alert.server.name }}</a>{% else %}—{% endif %}</td>
           <td>{{ alert.alert_name }}</td>
           <td><span class="badge text-bg-{{ badge_class(alert.severity) }}">{{ alert.severity }}</span></td>
@@ -36,11 +43,36 @@
           <td>{{ alert.starts_at | dt }}</td>
           <td>{{ alert.resolved_at | dt }}</td>
           <td>
-            {% if alert.status == 'firing' and current_user.role in ['operator', 'admin'] %}
-              <form method="post" action="{{ url_for('alerts.acknowledge', alert_id=alert.id) }}">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <button class="btn btn-sm btn-outline-primary" type="submit">Acknowledge</button>
-              </form>
+            {% if blocked.get(alert.id) %}
+              <div class="alert alert-warning py-1 px-2 mb-2">{{ blocked[alert.id] }}</div>
+            {% elif suggestions.get(alert.id) and alert.status != 'resolved' %}
+              <div class="alert alert-info py-1 px-2 mb-2">Suggested action: {{ suggestions[alert.id].label }}</div>
+            {% endif %}
+            {% if notices.get(alert.id) %}
+              <div class="alert {{ 'alert-info' if 'Reason: diagnostic' in notices[alert.id] else 'alert-warning' }} py-1 px-2 mb-2">{{ notices[alert.id] }}</div>
+            {% endif %}
+            {% if alert.jobs %}
+              <div class="small mb-1">
+                {% for job in alert.jobs|sort(attribute='id', reverse=True) %}
+                  <a href="{{ url_for('automation.detail', job_id=job.id) }}">Job {{ job.id }} {{ job_outcome_label(job) }}</a>{% if not loop.last %}, {% endif %}
+                {% endfor %}
+              </div>
+            {% endif %}
+            {% if not blocked.get(alert.id) and alert.status != 'resolved' and current_user.role in ['operator', 'admin'] %}
+              <div class="d-flex gap-2">
+                {% if alert.status == 'firing' %}
+                  <form method="post" action="{{ url_for('alerts.acknowledge', alert_id=alert.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn-sm btn-outline-primary" type="submit">Acknowledge</button>
+                  </form>
+                {% endif %}
+                {% if suggestions.get(alert.id) %}
+                  <form method="post" action="{{ url_for('alerts.remediate', alert_id=alert.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn-sm btn-primary" type="submit">{{ suggestions[alert.id].label }}</button>
+                  </form>
+                {% endif %}
+              </div>
             {% endif %}
           </td>
         </tr>

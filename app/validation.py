@@ -18,6 +18,17 @@ def valid_ip(value):
     return True
 
 
+def is_unspecified_address(value):
+    """True when the address is empty or unspecified, so it must not be probed."""
+    text = (value or "").strip()
+    if not text:
+        return True
+    try:
+        return ipaddress.ip_address(text).is_unspecified
+    except ValueError:
+        return False
+
+
 def valid_hostname(value):
     return bool(HOSTNAME_RE.match((value or "").strip()))
 

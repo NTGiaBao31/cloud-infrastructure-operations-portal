@@ -1,0 +1,23 @@
+metric,value
+jobs,139
+lab_jobs,131
+summary_scope,"WEB01 APP01 WIN01 AZURE01 MON01, non-negative durations"
+jobs_with_start_time,129
+verified_success,48
+auto_jobs,81
+success_rate,0.3721
+automation_rate,0.6183
+mttd_samples,24
+mttd_seconds_median,704207.8
+mttd_seconds_mean,1446333.5
+mttd_within_1h_samples,5
+mttd_within_1h_seconds_mean,2.0
+mttr_samples,19
+mttr_seconds_median,1823715.1
+mttr_seconds_mean,1826998.2
+mttr_within_1h_samples,0
+mttr_within_1h_seconds_mean,
+notify_log_lines,485
+notify_accepted,483
+notify_failed,2
+notify_skipped,0

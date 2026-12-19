@@ -12,6 +12,8 @@ from app.validation import (
 )
 
 OS_CHOICES = [("linux", "Linux"), ("windows", "Windows")]
+ENVIRONMENT_CHOICES = [("local", "Local"), ("cloud", "Cloud"), ("prod", "prod"), ("staging", "staging")]
+PROVIDER_CHOICES = [("vmware", "VMware"), ("azure", "Azure")]
 STATUS_CHOICES = [
     ("online", "Online"),
     ("warning", "Warning"),
@@ -20,9 +22,11 @@ STATUS_CHOICES = [
     ("unknown", "Unknown"),
 ]
 ACTION_CHOICES = [
-    ("restart_service", "Restart service"),
+    ("restart_nginx", "Restart Nginx"),
     ("restart_container", "Restart container"),
-    ("disk_cleanup", "Disk cleanup (dry-run)"),
+    ("restart_windows_exporter", "Restart Windows Exporter"),
+    ("restart_docker_service", "Restart Docker"),
+    ("reboot_server", "Reboot server"),
 ]
 
 
@@ -42,6 +46,7 @@ class ServerForm(FlaskForm):
     hostname = StringField("Hostname", validators=[DataRequired(), Length(max=255)])
     ip_address = StringField("IP address", validators=[DataRequired(), Length(max=45)])
     environment = StringField("Environment", validators=[DataRequired(), Length(max=40)])
+    provider = SelectField("Provider", choices=PROVIDER_CHOICES, validators=[DataRequired()])
     os_type = SelectField("OS", choices=OS_CHOICES, validators=[DataRequired()])
     status = SelectField("Status", choices=STATUS_CHOICES, validators=[DataRequired()])
     monitoring_target = StringField("Monitoring target", validators=[Optional(), Length(max=255)])
@@ -77,9 +82,20 @@ class ServerForm(FlaskForm):
             raise ValidationError("Enter an Azure resource ID without spaces.")
 
 
+SERVICE_CHOICES = [
+    ("Nginx", "Nginx"),
+    ("App", "App"),
+    ("Windows Exporter", "Windows Exporter"),
+    ("Docker", "Docker"),
+    ("Host", "Host"),
+]
+
+
 class JobForm(FlaskForm):
-    server_id = SelectField("Server", coerce=int, validators=[DataRequired()])
+    server_id = SelectField("Target", coerce=int, validators=[DataRequired()])
+    service = SelectField("Service", choices=SERVICE_CHOICES, default="Nginx", validators=[Optional()])
     action_key = SelectField("Action", choices=ACTION_CHOICES, validators=[DataRequired()])
+    mode = SelectField("Mode", choices=[("MANUAL", "MANUAL")], default="MANUAL", validators=[Optional()])
     service_name = StringField("Service name", validators=[Optional(), Length(max=128)])
     container_name = StringField("Container name", validators=[Optional(), Length(max=128)])
     path = StringField("Path token", validators=[Optional(), Length(max=128)])
@@ -89,4 +105,4 @@ class JobForm(FlaskForm):
         default="success",
         validators=[Optional()],
     )
-    submit = SubmitField("Run action")
+    submit = SubmitField("Execute")

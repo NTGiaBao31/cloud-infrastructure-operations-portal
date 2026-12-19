@@ -6,6 +6,7 @@ from app.extensions import db
 from app.models import Server, utcnow
 from app.services.audit import record
 from app.services.inventory import LAB_TARGETS
+from app.services.checks import probe_management
 from app.services.probes import http_probe, tcp_probe, unpack_probe
 from app.services.prometheus import client_from_app
 
@@ -112,6 +113,9 @@ INVENTORY_STATUS = {"Healthy": "online", "Degraded": "warning", "Unreachable": "
 
 
 def collect_metrics(probe_http=None, probe_tcp=None):
+    from app.services.inventory import azure_settings, refresh_cloud_target
+
+    refresh_cloud_target()
     probe_http = http_probe if probe_http is None else probe_http
     probe_tcp = tcp_probe if probe_tcp is None else probe_tcp
     values = {name: "N/A" for name in CLUSTER_QUERIES}
@@ -153,10 +157,13 @@ def _blank_host(name):
         "exporter_label": check["exporter_label"],
         "exporter_short": check["exporter_short"],
         "exporter": "DOWN",
+        "management": None,
         "services": [
             {"name": item["name"], "short": item["short"], "status": "DOWN", "latency_ms": None}
             for item in check["services"]
         ],
+        "environment": {"local": "Local", "cloud": "Cloud"}.get(spec.get("environment"), spec.get("environment") or "—"),
+        "provider": {"vmware": "VMware", "azure": "Azure"}.get(spec.get("provider"), spec.get("provider") or "—"),
     }
 
 
@@ -165,12 +172,18 @@ def _collect_host(name, spec, client, prometheus_available, probe_http, probe_tc
     check = HOST_CHECKS[name]
     if prometheus_available:
         up_value = _numeric(client.instant_query(f'up{{instance="{spec["monitoring_target"]}"}}'))
-        exporter_up = up_value is not None and up_value >= 1
+        exporter = "UP" if up_value is not None and up_value >= 1 else "DOWN"
     else:
-        exporter_up = False
-    row["exporter"] = "UP" if exporter_up else "DOWN"
+        exporter = "UNKNOWN"
+    row["exporter"] = exporter
 
     jobs = []
+    if name == "AZURE01":
+        from app.services.inventory import azure_settings
+
+        if not azure_settings()["configured"]:
+            row["note"] = "Set AZURE01_IP before this cloud target can be monitored."
+            return row
     for item in check["services"]:
         jobs.append((item, probe_http, probe_tcp, timeout))
     results = _run_probes(jobs)
@@ -187,9 +200,13 @@ def _collect_host(name, spec, client, prometheus_available, probe_http, probe_tc
         )
         service_up = service_up and ok
     row["services"] = services
-    row["status"] = _host_status(exporter_up, service_up)
+    row["status"] = _host_status(exporter, service_up)
+    if _ansible_executor():
+        row["management"] = probe_management(name, timeout=timeout)
+    else:
+        row["management"] = probe_management(name, probe_tcp=probe_tcp, timeout=timeout)
 
-    if prometheus_available and exporter_up:
+    if prometheus_available and exporter == "UP":
         queries = WINDOWS_QUERIES if spec["os_type"] == "windows" else LINUX_QUERIES
         instance = spec["monitoring_target"]
         for metric, template in queries.items():
@@ -217,17 +234,46 @@ def _run_probes(jobs):
 def _probe_one(item, probe_http, probe_tcp, timeout):
     if item["kind"] == "http":
         result = probe_http(item["url"], timeout=timeout)
+    elif _ansible_executor() and _management_endpoint(item.get("host"), item.get("port")):
+        from app.services.checks import _management_probe
+
+        result = _management_probe()(item["host"], item["port"], timeout=timeout)
     else:
         result = probe_tcp(item["host"], item["port"], timeout=timeout)
     ok, latency = unpack_probe(result)
     return item, ok, latency
 
 
-def _host_status(exporter_up, service_up):
-    if exporter_up and service_up:
+def _ansible_executor():
+    from flask import current_app, has_app_context
+
+    if not has_app_context():
+        return False
+    return current_app.config.get("AUTOMATION_EXECUTOR") == "ansible"
+
+
+def _management_endpoint(host, port):
+    from app.services.checks import management_channels
+
+    try:
+        port = int(port)
+    except (TypeError, ValueError):
+        return False
+    host = str(host or "")
+    for spec in management_channels().values():
+        if spec.get("host") == host and int(spec.get("port") or 0) == port:
+            return True
+    return False
+
+
+def _host_status(exporter, service_up):
+    """Service probes decide whether the host answered. An unseen exporter is not a down host."""
+    if exporter == "UP" and service_up:
         return "Healthy"
-    if not exporter_up and not service_up:
+    if exporter == "DOWN" and not service_up:
         return "Unreachable"
+    if exporter == "UNKNOWN":
+        return "Healthy" if service_up else "Unreachable"
     return "Degraded"
 
 
@@ -239,6 +285,14 @@ def _apply_live_status(hosts):
             continue
         server = db.session.scalar(select(Server).where(Server.name == host["name"]))
         if server is None:
+            host["maintenance"] = False
+            continue
+        host["maintenance"] = server.status == "maintenance"
+        if server.status == "maintenance":
+            if mapped in {"online", "warning"}:
+                server.last_seen_at = now
+            host["server_id"] = server.id
+            host["last_seen_at"] = server.last_seen_at
             continue
         server.status = mapped
         if mapped in {"online", "warning"}:

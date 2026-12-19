@@ -1,0 +1,55 @@
+---
+- name: Restart Docker service on APP01
+  hosts: APP01
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Restart Docker service
+      ansible.builtin.service:
+        name: docker
+        state: restarted
+
+    - name: Wait for Docker service
+      ansible.builtin.command:
+        cmd: systemctl is-active docker
+      register: docker_status
+      changed_when: false
+      until: docker_status.stdout | trim == 'active'
+      retries: 5
+      delay: 2
+
+    - name: Verify app01-web container is running
+      ansible.builtin.command:
+        argv:
+          - docker
+          - inspect
+          - --format
+          - "{{ '{{' }}.State.Running{{ '}}' }}"
+          - app01-web
+      register: container_status
+      changed_when: false
+      until:
+        - container_status.rc == 0
+        - container_status.stdout | trim == 'true'
+      retries: 5
+      delay: 2
+
+    - name: Wait for application port 8080
+      ansible.builtin.wait_for:
+        host: "{{ hostvars[inventory_hostname]['ansible_host'] }}"
+        port: 8080
+        state: started
+        timeout: 30
+      delegate_to: localhost
+      become: false
+
+    - name: Verify HTTP response
+      ansible.builtin.uri:
+        url: "http://{{ hostvars[inventory_hostname]['ansible_host'] }}:8080"
+        method: GET
+        status_code: 200
+        return_content: false
+        timeout: 10
+      delegate_to: localhost
+      become: false

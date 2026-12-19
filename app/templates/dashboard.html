@@ -62,6 +62,7 @@
             <th>Disk</th>
             <th>Uptime</th>
             <th>Services</th>
+            <th>Management</th>
             <th>Last seen</th>
           </tr>
         </thead>
@@ -70,15 +71,17 @@
             <tr class="host-row {% if host.status == 'Unreachable' %}is-down{% elif host.status == 'Degraded' %}is-degraded{% endif %}" data-host="{{ host.name }}">
               <td>
                 <a href="{{ host.href }}">{{ host.name }}</a>
-                <div class="text-secondary small">{{ host.role }}</div>
+                <div class="text-secondary small">{{ host.role }}{% if host.environment %} · {{ host.environment }} · {{ host.provider }}{% endif %}</div>
+                {% if host.note %}<div class="text-secondary small">{{ host.note }}</div>{% endif %}
               </td>
               <td>{{ host.ip }}</td>
-              <td>{{ pill(host.status) }}</td>
+              <td>{{ pill(host.status) }}{% if host.maintenance %} <span class="pill pill-maintenance">Maintenance</span>{% endif %}</td>
               <td>{{ host.cpu }}{{ meter(host.cpu_value) }}</td>
               <td>{{ host.memory }}{{ meter(host.memory_value) }}</td>
               <td>{{ host.disk }}{{ meter(host.disk_value) }}</td>
               <td>{{ host.uptime }}</td>
               <td>{{ service_chips(host) }}</td>
+              <td>{% if host.management %}<span class="pill pill-{{ host.management.status|lower }}">{{ host.management.text }}</span>{% else %}—{% endif %}</td>
               <td class="small text-secondary">{{ host.last_seen or '—' }}</td>
             </tr>
           {% endfor %}
@@ -99,7 +102,7 @@
             {{ pill(alert.severity) }}
           </div>
         {% else %}
-          <p class="text-secondary mb-0">No firing alerts on WEB01, APP01, WIN01, or MON01.</p>
+          <p class="text-secondary mb-0">No firing alerts on WEB01, APP01, WIN01, AZURE01, or MON01.</p>
         {% endfor %}
       </div>
     </div>
@@ -179,5 +182,5 @@
 </div>
 {% endblock %}
 {% block scripts %}
-<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+<script src="{{ url_for('static', filename='dashboard.js', v=2) }}"></script>
 {% endblock %}

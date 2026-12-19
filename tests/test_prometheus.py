@@ -96,6 +96,52 @@ def test_dashboard_metrics_show_na_for_bad_payload(app, monkeypatch):
     assert hosts[0]["exporter"] == "DOWN"
 
 
+def test_monitoring_backend_down_leaves_an_answering_host_healthy(app, monkeypatch):
+    class FakeClient:
+        def health(self):
+            return IntegrationStatus(False, "connection refused")
+
+        def instant_query(self, query, time=None):
+            raise AssertionError(query)
+
+    monkeypatch.setattr("app.services.metrics.client_from_app", lambda: FakeClient())
+    with app.app_context():
+        values, hosts, status = collect_metrics(
+            probe_http=lambda url, timeout=2: (True, 4),
+            probe_tcp=lambda host, port, timeout=2: (True, 4),
+        )
+    assert status.available is False
+    assert values["cpu"] == "N/A"
+    answering = {host["name"]: host for host in hosts if host["name"] != "AZURE01"}
+    assert set(answering) == {"WEB01", "APP01", "WIN01", "MON01"}
+    for host in answering.values():
+        assert host["exporter"] == "UNKNOWN"
+        assert host["status"] == "Healthy"
+        assert host["cpu"] == "N/A"
+        assert all(service["status"] == "UP" for service in host["services"])
+
+
+def test_monitoring_backend_down_still_marks_a_silent_host_unreachable(app, monkeypatch):
+    class FakeClient:
+        def health(self):
+            return IntegrationStatus(False, "connection refused")
+
+        def instant_query(self, query, time=None):
+            return QueryResult(False, message="connection refused")
+
+    monkeypatch.setattr("app.services.metrics.client_from_app", lambda: FakeClient())
+    with app.app_context():
+        _values, hosts, status = collect_metrics(
+            probe_http=lambda url, timeout=2: (False, None),
+            probe_tcp=lambda host, port, timeout=2: (False, None),
+        )
+    assert status.available is False
+    web = next(host for host in hosts if host["name"] == "WEB01")
+    assert web["exporter"] == "UNKNOWN"
+    assert web["status"] == "Unreachable"
+    assert web["services"][0]["status"] == "DOWN"
+
+
 def test_host_status_is_degraded_when_only_the_service_is_down(app, monkeypatch):
     class FakeClient:
         def health(self):
@@ -130,3 +176,74 @@ def test_host_status_is_degraded_when_only_the_service_is_down(app, monkeypatch)
         "Grafana :3000",
     ]
     assert by_name["MON01"]["status"] == "Degraded"
+
+
+def test_ssh_down_does_not_mark_the_host_unreachable(app, monkeypatch):
+    class FakeClient:
+        def health(self):
+            return IntegrationStatus(True, "ok")
+
+        def instant_query(self, query, time=None):
+            if query.startswith("up{"):
+                return QueryResult(True, data={"result": [{"value": [1, "1"]}]})
+            return QueryResult(True, data={"result": [{"value": [1, "12.5"]}]})
+
+    def probe_tcp(host, port, timeout=2):
+        if int(port) == 22:
+            return False, None
+        return True, 1
+
+    monkeypatch.setattr("app.services.metrics.client_from_app", lambda: FakeClient())
+    with app.app_context():
+        _values, hosts, status = collect_metrics(
+            probe_http=lambda url, timeout=2: (True, 1),
+            probe_tcp=probe_tcp,
+        )
+    by_name = {host["name"]: host for host in hosts}
+    assert status.available is True
+    assert by_name["WEB01"]["status"] == "Healthy"
+    assert by_name["WEB01"]["exporter"] == "UP"
+    assert by_name["WEB01"]["services"][0]["name"] == "Nginx :80"
+    assert by_name["WEB01"]["services"][0]["status"] == "UP"
+    assert by_name["WEB01"]["management"]["text"] == "SSH DOWN"
+    assert by_name["WEB01"]["management"]["port"] == 22
+    assert by_name["APP01"]["status"] == "Healthy"
+    assert by_name["APP01"]["management"]["text"] == "SSH DOWN"
+    assert by_name["APP01"]["management"]["host"] == "192.168.10.12"
+    assert by_name["WIN01"]["status"] == "Healthy"
+    assert by_name["WIN01"]["management"]["text"] == "WinRM UP"
+    assert by_name["WIN01"]["management"]["port"] == 5985
+    assert by_name["MON01"]["management"] is None
+
+
+def test_winrm_service_probe_uses_mon01_when_ansible_is_the_executor(app, monkeypatch):
+    calls = []
+
+    def from_mon01(host, port, timeout=2):
+        calls.append((host, int(port)))
+        return True, 8
+
+    def from_laptop(host, port, timeout=2):
+        raise AssertionError(f"laptop probe {host}:{port}")
+
+    class FakeClient:
+        def health(self):
+            return IntegrationStatus(False, "down")
+
+        def instant_query(self, query, time=None):
+            return QueryResult(False, message="down")
+
+    monkeypatch.setattr("app.services.metrics.client_from_app", lambda: FakeClient())
+    monkeypatch.setattr("app.executors.ansible.controller_port_open", from_mon01)
+    app.config["AUTOMATION_EXECUTOR"] = "ansible"
+    with app.app_context():
+        _values, hosts, _status = collect_metrics(
+            probe_http=lambda url, timeout=2: (False, None),
+            probe_tcp=from_laptop,
+        )
+    win = next(host for host in hosts if host["name"] == "WIN01")
+    assert ("192.168.10.13", 5985) in calls
+    assert win["services"][0]["name"] == "WinRM :5985"
+    assert win["services"][0]["status"] == "UP"
+    assert win["management"]["status"] == "UP"
+    assert win["management"]["text"] == "WinRM UP"

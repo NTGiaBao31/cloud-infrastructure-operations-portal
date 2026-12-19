@@ -1,65 +1,133 @@
 {% extends "base.html" %}
-{% block title %}Automation · Operations Portal{% endblock %}
+{% block title %}Jobs · Operations Portal{% endblock %}
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h3 mb-0">Automation jobs</h1>
-  <span class="text-secondary">Executor: mock dry-run</span>
+  <h1 class="h3 mb-0">Job history</h1>
+  <span class="text-secondary">Executor: {{ automation_executor }}</span>
 </div>
 {% if current_user.role in ['operator', 'admin'] %}
   <form method="post" action="{{ url_for('automation.create_job') }}" class="card mb-4">
     <div class="card-body">
-      <h2 class="h5">Run an allow-listed action</h2>
-      <p class="text-secondary">The portal sends an action key and declared parameters. Disk cleanup stays a dry-run. Commands and playbook paths are rejected.</p>
+      <h2 class="h5">Manual remediation</h2>
+      <p class="text-secondary mb-3">Choose a target, service, and action. Mode stays MANUAL. LOW runs after the usual checks. MEDIUM and HIGH create an approval request. Only an admin can approve, and the playbook does not start until then.</p>
+      {% for notice in unreachable_notices %}
+        <div class="alert alert-warning management-block">{{ notice }}</div>
+      {% endfor %}
       {{ form.hidden_tag() }}
       <div class="row g-3">
-        <div class="col-md-4">
+        <div class="col-md-3">
           {{ form.server_id.label(class="form-label") }}
           {{ form.server_id(class="form-select") }}
         </div>
-        <div class="col-md-4">
+        <div class="col-md-3">
+          {{ form.service.label(class="form-label") }}
+          {{ form.service(class="form-select") }}
+        </div>
+        <div class="col-md-3">
           {{ form.action_key.label(class="form-label") }}
           {{ form.action_key(class="form-select") }}
         </div>
-        <div class="col-md-4">
-          {{ form.simulate.label(class="form-label") }}
-          {{ form.simulate(class="form-select") }}
+        <div class="col-md-3">
+          {{ form.mode.label(class="form-label") }}
+          {{ form.mode(class="form-select") }}
         </div>
-        <div class="col-md-4">
-          {{ form.service_name.label(class="form-label") }}
-          {{ form.service_name(class="form-control", placeholder="nginx") }}
+        <div class="col-md-3">
+          <label class="form-label" for="action-risk">Risk</label>
+          <div id="action-risk" class="risk-pill risk-low">LOW</div>
         </div>
-        <div class="col-md-4">
-          {{ form.container_name.label(class="form-label") }}
-          {{ form.container_name(class="form-control", placeholder="worker") }}
-        </div>
-        <div class="col-md-4">
-          {{ form.path.label(class="form-label") }}
-          {{ form.path(class="form-control", placeholder="var-log") }}
-        </div>
+        {% if automation_executor == 'mock' %}
+          <div class="col-md-3">
+            {{ form.simulate.label(class="form-label") }}
+            {{ form.simulate(class="form-select") }}
+          </div>
+        {% endif %}
       </div>
-      <p class="small text-secondary mt-3 mb-2">Use a name token such as <code>nginx</code> or <code>var-log</code>. The live executor does not run Ansible, PowerShell, or shell.</p>
-      {{ form.submit(class="btn btn-primary") }}
+      {{ form.submit(class="btn btn-primary mt-3", value="Trigger remediation", id="execute-button") }}
     </div>
   </form>
+  <script>
+    const actionRisks = {{ action_risks|tojson }};
+    const targetActions = {{ target_actions|tojson }};
+    const canRequestHigh = {{ (current_user.role == 'admin')|tojson }};
+    const serverSelect = document.getElementById("server_id");
+    const serviceSelect = document.getElementById("service");
+    const actionSelect = document.getElementById("action_key");
+    function selectedTarget() {
+      if (!serverSelect) return "";
+      return serverSelect.options[serverSelect.selectedIndex].text.split(" ")[0];
+    }
+    function actionsForTarget() {
+      return (targetActions[selectedTarget()] || []).filter(function (item) {
+        return canRequestHigh || actionRisks[item.action] !== "HIGH";
+      });
+    }
+    function paintRisk(action) {
+      const risk = document.getElementById("action-risk");
+      const level = actionRisks[action] || "LOW";
+      if (risk) {
+        risk.textContent = level;
+        risk.className = "risk-pill risk-" + level.toLowerCase();
+      }
+      const button = document.getElementById("execute-button");
+      if (button) {
+        button.value = level === "LOW" ? "Trigger remediation" : "Request Approval";
+      }
+    }
+    function alignManualForm() {
+      if (!serverSelect || !serviceSelect || !actionSelect) return;
+      const options = actionsForTarget();
+      const allowed = options.map(function (item) { return item.action; });
+      Array.prototype.forEach.call(actionSelect.options, function (option) {
+        const visible = allowed.indexOf(option.value) !== -1;
+        option.hidden = !visible;
+        option.disabled = !visible;
+      });
+      if (allowed.indexOf(actionSelect.value) === -1 && options.length) {
+        actionSelect.value = options[0].action;
+      }
+      const chosen = options.find(function (item) { return item.action === actionSelect.value; });
+      if (chosen) serviceSelect.value = chosen.service;
+      paintRisk(actionSelect.value);
+    }
+    if (serverSelect) {
+      serverSelect.addEventListener("change", alignManualForm);
+      actionSelect.addEventListener("change", alignManualForm);
+      alignManualForm();
+    }
+  </script>
+{% else %}
+  <div class="alert alert-secondary">Manual remediation is not available for this role.</div>
 {% endif %}
 <div class="table-responsive card">
   <table class="table mb-0 align-middle">
     <thead>
-      <tr><th>When</th><th>Server</th><th>Action</th><th>Trigger</th><th>Executor</th><th>Status</th><th>Output</th></tr>
+      <tr>
+        <th>Started</th>
+        <th>Finished</th>
+        <th>Duration</th>
+        <th>Server</th>
+        <th>Action</th>
+        <th>Mode</th>
+        <th>Trigger</th>
+        <th>Final status</th>
+        <th>Output / error</th>
+      </tr>
     </thead>
     <tbody>
       {% for job in jobs %}
         <tr>
-          <td>{{ job.created_at | dt }}</td>
-          <td>{% if job.server %}{{ job.server.name }}{% else %}—{% endif %}</td>
-          <td>{{ job.action_key }}</td>
-          <td><span class="badge text-bg-{{ badge_class(job.trigger_source) }}">{{ job.trigger_source }}</span></td>
-          <td>{{ job.executor }}</td>
-          <td><span class="badge text-bg-{{ badge_class(job.status) }}">{{ job.status }}</span></td>
-          <td>{% if job.output_excerpt %}<pre class="output small">{{ job.output_excerpt }}</pre>{% else %}—{% endif %}</td>
+          <td>{{ job.started_at | dt }}</td>
+          <td>{{ job.finished_at | dt }}</td>
+          <td>{% set seconds = job_duration_seconds(job) %}{% if seconds is not none %}{{ seconds }}s{% else %}—{% endif %}</td>
+          <td>{% if job.server %}<a href="{{ url_for('servers.detail', server_id=job.server.id) }}">{{ job.server.name }}</a>{% else %}—{% endif %}</td>
+          <td><a href="{{ url_for('automation.detail', job_id=job.id) }}">{{ job.action_key }}</a>{% if job.alert_id %} <span class="text-secondary small">alert #{{ job.alert_id }}</span>{% endif %}</td>
+          <td><span class="badge text-bg-{{ badge_class(job_mode(job)) }}">{{ job_mode(job) }}</span></td>
+          <td><span class="badge text-bg-{{ badge_class(trigger_label(job)) }}">{{ trigger_label(job) }}</span></td>
+          <td><span class="badge text-bg-{{ badge_class(job_outcome_label(job)) }}">{{ job_outcome_label(job) }}</span></td>
+          <td><pre class="output small mb-0">{% if job.block_reason %}{{ job.block_reason }}{% elif job.stderr_excerpt %}{{ job.stderr_excerpt }}{% elif job.output_excerpt %}{{ job.output_excerpt }}{% else %}—{% endif %}</pre></td>
         </tr>
       {% else %}
-        <tr><td colspan="7" class="text-secondary">No jobs yet.</td></tr>
+        <tr><td colspan="9" class="text-secondary">No jobs yet.</td></tr>
       {% endfor %}
     </tbody>
   </table>

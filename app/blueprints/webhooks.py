@@ -1,7 +1,8 @@
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, current_app, jsonify, request
 
-from app.extensions import csrf
+from app.extensions import csrf, db
 from app.services.alert_webhook import ingest_alertmanager_payload, webhook_token_is_valid
+from app.services.audit import record
 
 bp = Blueprint("webhooks", __name__)
 
@@ -16,7 +17,19 @@ def alertmanager():
     if not webhook_token_is_valid(token):
         return jsonify({"status": "error", "message": "unauthorized"}), 401
     payload = request.get_json(silent=True)
-    result = ingest_alertmanager_payload(payload)
+    try:
+        result = ingest_alertmanager_payload(payload)
+    except Exception as exc:
+        db.session.rollback()
+        current_app.logger.exception("Alertmanager ingest failed")
+        record(
+            "alertmanager.unavailable",
+            "alertmanager",
+            "MON01",
+            {"message": f"Alertmanager ingest failed: {exc}", "status": "DOWN"},
+            system=True,
+        )
+        return jsonify({"status": "error", "message": "alertmanager ingest failed"}), 503
     if not result.accepted:
         return jsonify({"status": "error", "message": result.message}), 400
     return jsonify({"status": "ok", "message": result.message}), 202
