@@ -42,6 +42,29 @@ Job: https://github.com/NTGiaBao31/cloud-infrastructure-operations-portal/action
 
 Địa chỉ kiểm tra là `http://127.0.0.1:5000` trên runner GitHub Actions. Portal lab trên laptop không được mở trong lần chạy này, và runner không công bố địa chỉ public.
 
+## Run 2
+
+| Mục | Giá trị |
+| --- | --- |
+| Link | https://github.com/NTGiaBao31/cloud-infrastructure-operations-portal/actions/runs/50526269110 |
+| Sự kiện | push lên `main` |
+| Commit | `60a21e9` |
+| Bắt đầu | 20/12/2026 01:53:15 giờ Việt Nam |
+| Kết thúc | 20/12/2026 01:56:36 giờ Việt Nam |
+| Kết quả | Success |
+
+| Bước | Kết quả |
+| --- | --- |
+| Required checks | Success |
+| Automated testing and coverage | Success |
+| Build Docker image | Success |
+| Deployment | Success |
+| Health check | Success |
+
+Job kiểm tra: https://github.com/NTGiaBao31/cloud-infrastructure-operations-portal/actions/runs/50526269110/job/155902501187
+
+Job triển khai: https://github.com/NTGiaBao31/cloud-infrastructure-operations-portal/actions/runs/50526269110/job/155903286194
+
 ## Ghi chú
 
-Job triển khai chỉ chạy sau khi Required checks đạt. Run 1 đã đi hết cả hai job.
+Job triển khai chỉ chạy sau khi Required checks đạt. Cả hai lần chạy đã đi hết build, deploy và health check.
