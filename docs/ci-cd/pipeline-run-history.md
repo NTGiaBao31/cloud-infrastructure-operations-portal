@@ -65,6 +65,18 @@ Job kiểm tra: https://github.com/NTGiaBao31/cloud-infrastructure-operations-po
 
 Job triển khai: https://github.com/NTGiaBao31/cloud-infrastructure-operations-portal/actions/runs/50526269110/job/155903286194
 
+## Run 3
+
+| Mục | Giá trị |
+| --- | --- |
+| Link | https://github.com/NTGiaBao31/cloud-infrastructure-operations-portal/actions/runs/50526719950 |
+| Commit | `5a4dc18` |
+| Kết quả | Success |
+| Required checks | Success |
+| Build Docker image | Success |
+| Deployment | Success |
+| Health check | Success |
+
 ## Ghi chú
 
-Job triển khai chỉ chạy sau khi Required checks đạt. Cả hai lần chạy đã đi hết build, deploy và health check.
+Job triển khai chỉ chạy sau khi Required checks đạt. Các lần chạy đã ghi đều đi hết build, deploy và health check.
