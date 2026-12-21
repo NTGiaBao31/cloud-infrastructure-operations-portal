@@ -17,6 +17,7 @@ from app.services.runbooks import (
     probe_incident_type,
 )
 from app.services.checks import management_refusal, refuse_unreachable_management, verification_notice
+from app.services.settings import auto_execution_enabled, auto_pipeline_enabled
 from app.presentation import format_clock
 from app.services.metrics import HOST_CHECKS
 
@@ -182,7 +183,7 @@ def _service_lookup(server_name, service):
 
 def consider_live_hosts(hosts):
     """Name the cause from the probe, then let the runbook choose the action. No default LOW action."""
-    if not current_app.config.get("AUTO_REMEDIATION_ENABLED"):
+    if not auto_pipeline_enabled():
         return []
     opened = []
     for host in hosts or []:
@@ -590,7 +591,7 @@ def _resolve_live_alert(server, alert_name):
 
 def schedule_auto_remediation(alerts):
     """Consider firing alerts without blocking the dashboard request on Ansible."""
-    if not current_app.config.get("AUTO_REMEDIATION_ENABLED"):
+    if not auto_pipeline_enabled():
         return
     app = current_app._get_current_object()
     for alert in alerts or []:
@@ -619,7 +620,7 @@ def schedule_auto_remediation(alerts):
 
 def maybe_remediate(alert):
     """Failure, then this incident, management, policy, duplicate, cooldown, execute, verify."""
-    if not current_app.config.get("AUTO_REMEDIATION_ENABLED"):
+    if not auto_pipeline_enabled():
         return None
     if alert is None or alert.status != "firing" or alert.server_id is None:
         return None
@@ -709,6 +710,29 @@ def maybe_remediate(alert):
         if incident is None:
             incident = _create_incident(server, alert, action_key)
         _mark_blocked(incident, server, alert, action_key, plan["refusal"] or {})
+        return None
+    if not auto_execution_enabled():
+        incident = _current_incident(server.id, action_key)
+        if incident is None:
+            incident = _create_incident(server, alert, action_key)
+        _note_once(
+            "auto_remediation.skipped",
+            alert,
+            {
+                "message": (
+                    f"Reason: manual mode. Auto-remediation is switched off. "
+                    f"{action_key} on {server.name} stays manual. The incident remains open."
+                ),
+                "action_key": action_key,
+                "alert_id": alert.id,
+                "incident_id": incident.id,
+                "reason": "manual mode",
+                "target": server.name,
+                "action": action_key,
+                "trigger": "auto",
+                "result": "SKIPPED",
+            },
+        )
         return None
     risk = action_risk(action_key)
     if risk == "high":

@@ -1245,3 +1245,40 @@ def test_azure_nginx_down_runs_when_web01_nginx_is_up(seeded, monkeypatch):
         assert job.final_status == "SUCCESS"
         assert job.verification_result == "passed"
         assert seen["playbook"] == "~/ansible/playbooks/restart-azure-nginx.yml"
+
+
+def test_admin_can_switch_auto_remediation_off_without_stopping_the_incident(seeded, client):
+    _enable(seeded)
+    login(client, "admin")
+    page = client.get("/alerts/")
+    assert b"Auto-remediation enabled" in page.data
+    assert b"Turn off" in page.data
+    token = csrf_from(page)
+    switched = client.post("/alerts/auto-remediation", data={"csrf_token": token, "enabled": "0"}, follow_redirects=True)
+    assert switched.status_code == 200
+    assert b"Auto-remediation disabled" in switched.data
+    with seeded.app_context():
+        sync_alerts(FakePrometheus([_alert("NginxDown", "fp-switch-web", "192.168.10.11:9100")]))
+        alert = db.session.scalar(select(Alert).where(Alert.fingerprint == "fp-switch-web"))
+        incident = db.session.scalar(select(Incident).where(Incident.alert_id == alert.id))
+        job = db.session.scalar(select(AutomationJob).where(AutomationJob.alert_id == alert.id))
+        assert incident is not None
+        assert incident.action_key == "restart_nginx"
+        assert incident.status == "open"
+        assert job is None
+    restored = client.post(
+        "/alerts/auto-remediation",
+        data={"csrf_token": csrf_from(client.get("/alerts/")), "enabled": "1"},
+        follow_redirects=True,
+    )
+    assert b"Auto-remediation enabled" in restored.data
+
+
+def test_operator_cannot_switch_auto_remediation(seeded, client):
+    _enable(seeded)
+    login(client, "operator")
+    page = client.get("/alerts/")
+    assert b"Turn off" not in page.data
+    token = csrf_from(page)
+    response = client.post("/alerts/auto-remediation", data={"csrf_token": token, "enabled": "0"})
+    assert response.status_code == 403

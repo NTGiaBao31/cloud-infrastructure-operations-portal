@@ -1,13 +1,22 @@
 {% extends "base.html" %}
 {% block title %}Alerts · Operations Portal{% endblock %}
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="d-flex justify-content-between align-items-center mb-3 gap-3">
   <h1 class="h3 mb-0">Alerts</h1>
-  {% if auto_remediation_enabled %}
-    <span class="badge text-bg-success">Auto-remediation enabled</span>
-  {% else %}
-    <span class="badge text-bg-secondary">Auto-remediation disabled</span>
-  {% endif %}
+  <form class="d-flex align-items-center gap-2 mb-0" method="post" action="{{ url_for('alerts.toggle_auto_remediation') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="enabled" value="{{ 0 if auto_remediation_enabled else 1 }}">
+    {% if auto_remediation_enabled %}
+      <span class="badge text-bg-success">Auto-remediation enabled</span>
+    {% else %}
+      <span class="badge text-bg-secondary">Auto-remediation disabled</span>
+    {% endif %}
+    {% if current_user.role == 'admin' %}
+      <button class="btn btn-sm {{ 'btn-outline-warning' if auto_remediation_enabled else 'btn-outline-success' }}" type="submit">
+        {{ 'Turn off' if auto_remediation_enabled else 'Turn on' }}
+      </button>
+    {% endif %}
+  </form>
 </div>
 <form class="row g-2 mb-3" method="get">
   <div class="col-auto">

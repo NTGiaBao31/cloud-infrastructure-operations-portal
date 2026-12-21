@@ -12,6 +12,7 @@ from app.services.audit import record
 from app.services.automation import AutomationRejected, RemediationUnavailable, queue_and_dispatch
 from app.services.checks import management_block
 from app.services.remediation import alert_auto_notice, blocked_reason, suggest_remediation
+from app.services.settings import set_auto_remediation_enabled
 
 bp = Blueprint("alerts", __name__, url_prefix="/alerts")
 
@@ -51,6 +52,20 @@ def index():
         blocked=blocked,
         notices=notices,
     )
+
+
+@bp.post("/auto-remediation")
+@roles_required("admin")
+def toggle_auto_remediation():
+    enabled = request.form.get("enabled") == "1"
+    set_auto_remediation_enabled(enabled, user_id=current_user.id)
+    flash(
+        "Auto-remediation is on. LOW actions can run automatically."
+        if enabled
+        else "Auto-remediation is off. Monitoring and incidents continue. LOW actions wait for a manual run.",
+        "success" if enabled else "warning",
+    )
+    return redirect(url_for("alerts.index"))
 
 
 @bp.post("/<int:alert_id>/acknowledge")

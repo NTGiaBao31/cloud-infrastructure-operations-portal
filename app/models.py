@@ -319,6 +319,14 @@ class ApprovalRequest(db.Model):
     job: Mapped[AutomationJob | None] = relationship(foreign_keys=[job_id])
 
 
+class AppSetting(db.Model):
+    __tablename__ = "app_settings"
+
+    key: Mapped[str] = mapped_column(String(80), primary_key=True)
+    value: Mapped[str] = mapped_column(String(255), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)
+
+
 class AuditLog(db.Model):
     __tablename__ = "audit_logs"
     __table_args__ = (

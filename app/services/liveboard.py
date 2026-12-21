@@ -16,6 +16,7 @@ from app.services.inventory import LAB_TARGETS
 from app.services.metrics import collect_metrics, empty_hosts
 from app.services.prometheus import IntegrationStatus
 from app.services.remediation import consider_live_hosts, schedule_auto_remediation
+from app.services.settings import auto_pipeline_enabled
 
 MAX_AGE_SECONDS = 8
 _LOCK = threading.Lock()
@@ -111,7 +112,7 @@ def _attach_management(app, hosts):
 
 
 def _schedule_auto(hosts):
-    if not current_app.config.get("AUTO_REMEDIATION_ENABLED"):
+    if not auto_pipeline_enabled():
         return
     live = consider_live_hosts(hosts)
     lab_names = set(LAB_TARGETS)

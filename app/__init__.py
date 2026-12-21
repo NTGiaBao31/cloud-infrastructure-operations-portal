@@ -27,6 +27,17 @@ from app.presentation import (
     verification_summary,
 )
 
+def _auto_remediation_enabled(app):
+    with app.app_context():
+        try:
+            from app.services.settings import auto_execution_enabled
+
+            return auto_execution_enabled()
+        except Exception:
+            db.session.rollback()
+            return bool(app.config.get("AUTO_REMEDIATION_ENABLED", False))
+
+
 PUBLIC_ENDPOINTS = {
     "healthz",
     "auth.login",
@@ -139,7 +150,7 @@ def create_app(test_config=None):
             "job_mode": job_mode,
             "incident_status_label": incident_status_label,
             "incident_event_title": incident_event_title,
-            "auto_remediation_enabled": app.config.get("AUTO_REMEDIATION_ENABLED", False),
+            "auto_remediation_enabled": _auto_remediation_enabled(app),
             "automation_executor": app.config.get("AUTOMATION_EXECUTOR", "mock"),
         }
 
