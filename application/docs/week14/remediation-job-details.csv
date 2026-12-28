@@ -1,0 +1,146 @@
+job_id,incident_id,server_name,action_key,trigger_source,mode,execution_status,final_status,verification_result,attempt,retry_of_job_id,started_at,finished_at,reason,automatic,manual,retry,controlled_failure,classification,lab
+1,,web-01,restart_service,manual,MANUAL,succeeded,,,,,2026-10-01 15:00:00.000000,2026-10-01 16:00:00.000000,,no,yes,no,no,Manual; NO_FINAL_STATUS,no
+2,,worker-01,restart_container,remediation,MANUAL,failed,,,,,2026-10-01 16:00:00.000000,2026-10-01 17:00:00.000000,,no,yes,no,no,Manual; FAILED,no
+3,,db-01,disk_cleanup,manual,MANUAL,queued,,,,,,,,no,yes,no,no,Manual; QUEUED,no
+4,,azure-vm-01,restart_service,remediation,MANUAL,running,,,,,2026-10-01 18:00:00.000000,,,no,yes,no,no,Manual; RUNNING,no
+5,,web-01,restart_service,manual,MANUAL,succeeded,,,,,2026-10-01 18:00:00.000000,2026-10-01 19:00:00.000000,,no,yes,no,no,Manual; NO_FINAL_STATUS,no
+6,,app-win-01,restart_service,manual,MANUAL,failed,,,,,2026-10-01 19:00:00.000000,2026-10-01 20:00:00.000000,,no,yes,no,no,Manual; FAILED,no
+7,,iis-01,disk_cleanup,system,AUTO,succeeded,,,,,2026-10-01 19:00:00.000000,2026-10-01 20:00:00.000000,,yes,no,no,no,Automatic; NO_FINAL_STATUS,no
+8,,worker-01,restart_container,manual,MANUAL,queued,,,,,,,,no,yes,no,no,Manual; QUEUED,no
+9,,WEB01,restart_nginx,manual,MANUAL,failed,,,,,2026-10-23 13:41:06.397350,2026-10-23 13:41:06.409397,,no,yes,no,no,Manual; FAILED,yes
+10,,WEB01,restart_nginx,manual,MANUAL,failed,,,,,2026-10-23 13:41:51.111328,2026-10-23 13:41:51.118822,,no,yes,no,no,Manual; FAILED,yes
+11,,WEB01,restart_nginx,manual,MANUAL,failed,,,,,2026-10-23 13:59:02.748474,2026-10-23 13:59:02.757916,,no,yes,no,no,Manual; FAILED,yes
+12,,WEB01,restart_nginx,manual,MANUAL,failed,,,,,2026-10-23 14:03:47.147868,2026-10-23 14:03:48.449739,,no,yes,no,no,Manual; FAILED,yes
+13,,WEB01,restart_nginx,manual,MANUAL,succeeded,,,,,2026-10-23 14:08:32.471840,2026-10-23 14:08:37.020036,,no,yes,no,no,Manual; NO_FINAL_STATUS,yes
+14,,APP01,restart_container,manual,MANUAL,succeeded,,,,,2026-10-23 14:14:35.438480,2026-10-23 14:14:40.404496,,no,yes,no,no,Manual; NO_FINAL_STATUS,yes
+15,,WIN01,restart_windows_exporter,manual,MANUAL,succeeded,,,,,2026-10-23 14:16:54.100592,2026-10-23 14:17:01.240500,,no,yes,no,no,Manual; NO_FINAL_STATUS,yes
+16,,WEB01,restart_nginx,manual,MANUAL,failed,,,,,2026-10-23 14:19:35.424100,2026-10-23 14:19:39.291649,,no,yes,no,no,Manual; FAILED,yes
+17,,APP01,restart_container,manual,MANUAL,failed,,,,,2026-10-23 14:20:44.020926,2026-10-23 14:20:50.071241,,no,yes,no,no,Manual; FAILED,yes
+18,,WEB01,restart_nginx,remediation,MANUAL,failed,,blocked,,,2026-10-28 12:10:34.004735,2026-10-28 12:10:34.004735,,no,yes,no,no,Manual; MANAGEMENT_BLOCKED,yes
+19,,WEB01,restart_nginx,remediation,MANUAL,failed,,blocked,,18,2026-10-28 12:10:36.043072,2026-10-28 12:10:36.043072,,no,yes,yes,no,Manual; MANAGEMENT_BLOCKED; Retry,yes
+20,,APP01,restart_container,manual,MANUAL,succeeded,,passed,,,2026-10-30 14:09:39.702681,2026-10-30 14:09:45.549157,,no,yes,no,no,Manual; SUCCESS,yes
+21,,WEB01,restart_nginx,auto,AUTO,succeeded,,passed,,,2026-11-02 15:06:06.087680,2026-11-02 15:06:10.451592,,yes,no,no,no,Automatic; SUCCESS,yes
+22,,WEB01,restart_nginx,auto,AUTO,succeeded,,passed,,,2026-11-02 15:11:11.425937,2026-11-02 15:11:17.016362,,yes,no,no,no,Automatic; SUCCESS,yes
+23,,WEB01,restart_nginx,auto,AUTO,succeeded,,passed,,,2026-11-02 15:15:28.214552,2026-11-02 15:15:32.993530,,yes,no,no,no,Automatic; SUCCESS,yes
+24,,WEB01,restart_nginx,auto,AUTO,succeeded,,passed,,,2026-11-02 15:19:09.592326,2026-11-02 15:19:13.692700,,yes,no,no,no,Automatic; SUCCESS,yes
+25,,WEB01,restart_nginx,auto,AUTO,succeeded,,passed,,,2026-11-02 15:21:19.088951,2026-11-02 15:21:23.390319,,yes,no,no,no,Automatic; SUCCESS,yes
+26,,WEB01,restart_nginx,auto,AUTO,succeeded,,passed,,,2026-11-02 15:23:25.842189,2026-11-02 15:23:29.744225,,yes,no,no,no,Automatic; SUCCESS,yes
+27,,WEB01,restart_nginx,auto,AUTO,succeeded,,passed,,,2026-11-02 15:32:08.641168,2026-11-02 15:32:13.875904,,yes,no,no,no,Automatic; SUCCESS,yes
+28,,WEB01,restart_nginx,auto,AUTO,succeeded,,passed,,,2026-11-02 15:34:15.146791,2026-11-02 15:34:19.433488,,yes,no,no,no,Automatic; SUCCESS,yes
+29,,WEB01,restart_nginx,auto,AUTO,failed,,skipped,,,2026-11-02 15:42:56.794183,2026-11-02 15:43:00.308721,,yes,no,no,no,Automatic; FAILED,yes
+30,,WEB01,restart_nginx,auto,AUTO,succeeded,,passed,,29,2026-11-04 13:08:25.325925,2026-11-04 13:08:32.159502,,yes,no,yes,no,Automatic; SUCCESS; Retry,yes
+31,,WEB01,restart_nginx,auto,AUTO,succeeded,,passed,,,2026-11-04 13:10:42.872839,2026-11-04 13:10:49.081399,,yes,no,no,no,Automatic; SUCCESS,yes
+32,1,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-04 13:27:36.400616,2026-11-04 13:27:42.426465,success,yes,no,no,no,Automatic; SUCCESS,yes
+33,2,WEB01,restart_nginx,auto,AUTO,failed,EXECUTION_FAILED,skipped,1,,2026-11-04 13:29:54.024180,2026-11-04 13:29:58.856686,execution_failed,yes,no,no,yes,Automatic; FAILED; Controlled Failure,yes
+34,2,WEB01,restart_nginx,auto,AUTO,failed,MANUAL_REQUIRED,skipped,2,33,2026-11-04 13:29:58.913343,2026-11-04 13:30:03.361425,retry_limit,yes,no,yes,yes,Automatic; MANUAL_REQUIRED; Retry; Controlled Failure,yes
+35,4,WEB01,restart_nginx,auto,AUTO,failed,EXECUTION_FAILED,skipped,1,,2026-11-04 13:36:34.949179,2026-11-04 13:36:54.750394,execution_failed,yes,no,no,yes,Automatic; FAILED; Controlled Failure,yes
+36,4,WEB01,restart_nginx,auto,AUTO,failed,MANUAL_REQUIRED,skipped,2,35,2026-11-04 13:36:54.800407,2026-11-04 13:37:14.316974,retry_limit,yes,no,yes,yes,Automatic; MANUAL_REQUIRED; Retry; Controlled Failure,yes
+37,5,APP01,restart_container,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-04 13:48:28.312880,2026-11-04 13:48:34.211054,success,yes,no,no,no,Automatic; SUCCESS,yes
+38,6,APP01,restart_container,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-04 13:50:41.673756,2026-11-04 13:50:48.383052,success,yes,no,no,no,Automatic; SUCCESS,yes
+39,7,APP01,restart_container,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-04 13:52:58.899961,2026-11-04 13:53:05.097952,success,yes,no,no,no,Automatic; SUCCESS,yes
+40,8,APP01,restart_container,auto,AUTO,failed,EXECUTION_FAILED,skipped,1,,2026-11-04 13:55:10.770393,2026-11-04 13:55:16.246965,execution_failed,yes,no,no,yes,Automatic; FAILED; Controlled Failure,yes
+41,8,APP01,restart_container,auto,AUTO,failed,MANUAL_REQUIRED,skipped,2,40,2026-11-04 13:55:16.347222,2026-11-04 13:55:20.861695,retry_limit,yes,no,yes,yes,Automatic; MANUAL_REQUIRED; Retry; Controlled Failure,yes
+42,10,APP01,restart_container,auto,AUTO,failed,VERIFICATION_FAILED,failed,1,,2026-11-04 14:01:03.697048,2026-11-04 14:01:24.453520,verification_failed,yes,no,no,yes,Automatic; VERIFICATION_FAILED; Controlled Failure,yes
+43,10,APP01,restart_container,auto,AUTO,failed,VERIFICATION_FAILED,failed,2,42,2026-11-04 14:01:24.580651,2026-11-04 14:01:44.751527,verification_failed,yes,no,yes,yes,Automatic; VERIFICATION_FAILED; Retry; Controlled Failure,yes
+44,11,WIN01,restart_windows_exporter,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-04 14:16:37.217570,2026-11-04 14:16:45.884392,success,yes,no,no,no,Automatic; SUCCESS,yes
+45,12,WIN01,restart_windows_exporter,auto,AUTO,failed,EXECUTION_FAILED,skipped,1,,2026-11-04 14:19:02.922461,2026-11-04 14:19:09.179240,execution_failed,yes,no,no,yes,Automatic; FAILED; Controlled Failure,yes
+46,12,WIN01,restart_windows_exporter,auto,AUTO,failed,MANUAL_REQUIRED,skipped,2,45,2026-11-04 14:19:09.279406,2026-11-04 14:19:15.290296,retry_limit,yes,no,yes,yes,Automatic; MANUAL_REQUIRED; Retry; Controlled Failure,yes
+47,14,WIN01,restart_windows_exporter,auto,AUTO,failed,VERIFICATION_FAILED,failed,1,,2026-11-04 14:26:03.362556,2026-11-04 14:26:31.350260,verification_failed,yes,no,no,yes,Automatic; VERIFICATION_FAILED; Controlled Failure,yes
+48,15,WEB01,restart_nginx,auto,AUTO,failed,VERIFICATION_FAILED,failed,1,,2026-11-04 14:40:35.784253,2026-11-04 14:40:55.740626,verification_failed,yes,no,no,yes,Automatic; VERIFICATION_FAILED; Controlled Failure,yes
+49,,AZURE01,restart_nginx,manual,MANUAL,canceled,,,,,,,,no,yes,no,no,Manual; CANCELED,yes
+50,18,AZURE01,restart_nginx,auto,AUTO,failed,VERIFICATION_FAILED,failed,1,,2026-11-05 15:46:15.438467,2026-11-05 15:46:29.180962,verification_failed,yes,no,no,no,Automatic; VERIFICATION_FAILED,yes
+51,19,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-05 15:46:15.485799,2026-11-05 15:46:22.204227,success,yes,no,no,no,Automatic; SUCCESS,yes
+52,20,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-05 15:48:24.245438,2026-11-05 15:48:31.341747,success,yes,no,no,no,Automatic; SUCCESS,yes
+53,21,AZURE01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-05 15:57:46.647747,2026-11-05 15:57:57.139649,success,yes,no,no,no,Automatic; SUCCESS,yes
+54,22,AZURE01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-05 16:00:14.141588,2026-11-05 16:00:24.522357,success,yes,no,no,no,Automatic; SUCCESS,yes
+55,23,AZURE01,restart_nginx,auto,AUTO,failed,EXECUTION_FAILED,skipped,1,,2026-11-05 16:02:37.500360,2026-11-05 16:02:47.902343,execution_failed,yes,no,no,no,Automatic; FAILED,yes
+56,23,AZURE01,restart_nginx,auto,AUTO,failed,MANUAL_REQUIRED,skipped,2,55,2026-11-05 16:02:51.487304,2026-11-05 16:02:59.546366,retry_limit,yes,no,yes,no,Automatic; MANUAL_REQUIRED; Retry,yes
+57,25,AZURE01,restart_nginx,auto,AUTO,failed,VERIFICATION_FAILED,failed,1,,2026-11-05 16:05:48.769287,2026-11-05 16:06:17.318713,verification_failed,yes,no,no,no,Automatic; VERIFICATION_FAILED,yes
+58,29,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-06 14:22:13.812033,2026-11-06 14:22:19.068579,success,yes,no,no,no,Automatic; SUCCESS,yes
+59,30,AZURE01,restart_nginx,auto,AUTO,failed,VERIFICATION_FAILED,failed,1,,2026-11-06 14:53:38.942135,2026-11-06 14:54:03.507311,verification_failed,yes,no,no,no,Automatic; VERIFICATION_FAILED,yes
+60,,AZURE01,restart_nginx,auto,AUTO,canceled,,,,,,2026-11-13 14:57:52,Stuck in queue; released for a new manual run.,yes,no,no,no,Automatic; CANCELED,yes
+61,,AZURE01,restart_nginx,manual,MANUAL,canceled,DUPLICATE_SKIPPED,skipped,,,2026-11-11 12:56:31.735149,2026-11-11 12:56:31.735149,An active remediation job already exists for this target and action.,no,yes,no,no,Manual; DUPLICATE_SKIPPED,yes
+62,33,WIN01,restart_windows_exporter,auto,AUTO,failed,EXECUTION_FAILED,skipped,1,,2026-11-13 14:05:09.624345,2026-11-13 14:05:14.197379,execution_failed,yes,no,no,no,Automatic; FAILED,yes
+63,33,WIN01,restart_windows_exporter,auto,AUTO,failed,MANUAL_REQUIRED,skipped,2,62,2026-11-13 14:05:24.981841,2026-11-13 14:05:29.044769,retry_limit,yes,no,yes,no,Automatic; MANUAL_REQUIRED; Retry,yes
+64,39,WEB01,restart_nginx,manual,MANUAL,succeeded,SUCCESS,passed,1,,2026-11-13 14:13:20.909390,2026-11-13 14:13:26.802842,,no,yes,no,no,Manual; SUCCESS,yes
+65,40,WEB01,restart_nginx,manual,MANUAL,succeeded,SUCCESS,passed,1,,2026-11-13 14:23:18.535924,2026-11-13 14:23:24.605035,,no,yes,no,no,Manual; SUCCESS,yes
+66,41,WEB01,restart_nginx,manual,MANUAL,succeeded,SUCCESS,passed,1,,2026-11-13 14:26:25.701714,2026-11-13 14:26:31.633784,,no,yes,no,no,Manual; SUCCESS,yes
+67,,AZURE01,restart_nginx,manual,MANUAL,canceled,DUPLICATE_SKIPPED,,,,2026-11-13 14:31:31.296092,2026-11-13 14:31:31.296092,An active remediation job already exists for this target and action.,no,yes,no,no,Manual; DUPLICATE_SKIPPED,yes
+68,,AZURE01,restart_nginx,manual,MANUAL,canceled,DUPLICATE_SKIPPED,,,,2026-11-13 14:35:32.433701,2026-11-13 14:35:32.433701,An active remediation job already exists for this target and action.,no,yes,no,no,Manual; DUPLICATE_SKIPPED,yes
+69,,AZURE01,restart_nginx,manual,MANUAL,failed,EXECUTION_FAILED,skipped,,,2026-11-13 14:40:20.351854,2026-11-13 14:40:30.230314,,no,yes,no,no,Manual; FAILED,yes
+70,,AZURE01,restart_nginx,manual,MANUAL,canceled,DUPLICATE_SKIPPED,,,,2026-11-13 14:43:49.408843,2026-11-13 14:43:49.408843,An active remediation job already exists for this target and action.,no,yes,no,no,Manual; DUPLICATE_SKIPPED,yes
+71,42,AZURE01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-13 14:58:12.042366,2026-11-13 14:58:20.815927,success,yes,no,no,no,Automatic; SUCCESS,yes
+72,43,AZURE01,restart_nginx,manual,MANUAL,succeeded,SUCCESS,passed,1,,2026-11-13 14:59:52.672336,2026-11-13 15:00:03.031049,,no,yes,no,no,Manual; SUCCESS,yes
+73,44,AZURE01,restart_nginx,auto,AUTO,failed,EXECUTION_FAILED,skipped,1,,2026-11-13 15:03:22.116677,2026-11-13 15:03:32.848084,execution_failed,yes,no,no,no,Automatic; FAILED,yes
+74,44,AZURE01,restart_nginx,manual,MANUAL,failed,EXECUTION_FAILED,skipped,1,,2026-11-13 15:03:36.616538,2026-11-13 15:03:45.385300,,no,yes,no,no,Manual; FAILED,yes
+75,44,AZURE01,restart_nginx,auto,AUTO,failed,MANUAL_REQUIRED,skipped,2,73,2026-11-13 15:03:40.702412,2026-11-13 15:03:49.771153,retry_limit,yes,no,yes,no,Automatic; MANUAL_REQUIRED; Retry,yes
+76,,AZURE01,restart_nginx,manual,MANUAL,canceled,DUPLICATE_SKIPPED,,,,2026-11-13 15:03:40.549816,2026-11-13 15:03:40.549816,An active remediation job already exists for this target and action.,no,yes,no,no,Manual; DUPLICATE_SKIPPED,yes
+77,45,WEB01,restart_nginx,manual,MANUAL,succeeded,SUCCESS,passed,1,,2026-11-13 15:07:05.839367,2026-11-13 15:07:11.596873,,no,yes,no,no,Manual; SUCCESS,yes
+78,46,AZURE01,restart_nginx,manual,MANUAL,failed,MANAGEMENT_BLOCKED,blocked,1,,2026-11-13 15:07:24.375526,2026-11-13 15:07:24.375526,management_channel_unavailable,no,yes,no,no,Manual; MANAGEMENT_BLOCKED,yes
+79,51,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-18 14:45:39.700602,2026-11-18 14:45:43.394930,success,yes,no,no,no,Automatic; SUCCESS,yes
+80,54,WIN01,restart_windows_exporter,auto,AUTO,failed,EXECUTION_FAILED,skipped,1,,2026-11-20 12:03:52.047105,2026-11-20 12:03:54.519300,execution_failed,yes,no,no,no,Automatic; FAILED,yes
+81,54,WIN01,restart_windows_exporter,auto,AUTO,failed,MANUAL_REQUIRED,skipped,2,80,2026-11-20 12:04:01.060627,2026-11-20 12:04:03.222583,retry_limit,yes,no,yes,no,Automatic; MANUAL_REQUIRED; Retry,yes
+82,57,APP01,restart_container,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-20 12:20:35.716000,2026-11-20 12:20:41.046947,success,yes,no,no,no,Automatic; SUCCESS,yes
+83,56,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-20 12:20:35.747393,2026-11-20 12:20:41.049457,success,yes,no,no,no,Automatic; SUCCESS,yes
+84,59,APP01,restart_container,auto,AUTO,failed,EXECUTION_FAILED,skipped,1,,2026-11-20 12:39:56.106987,2026-11-20 12:39:59.629305,execution_failed,yes,no,no,no,Automatic; FAILED,yes
+85,59,APP01,restart_container,auto,AUTO,failed,MANUAL_REQUIRED,skipped,2,84,2026-11-20 12:40:06.364456,2026-11-20 12:40:08.980087,retry_limit,yes,no,yes,no,Automatic; MANUAL_REQUIRED; Retry,yes
+86,60,APP01,restart_docker_service,manual,MANUAL,failed,EXECUTION_FAILED,skipped,1,,2026-11-20 12:48:55.499625,2026-11-20 12:48:58.845299,,no,yes,no,no,Manual; FAILED,yes
+87,60,APP01,restart_docker_service,manual,MANUAL,failed,EXECUTION_FAILED,skipped,1,,2026-11-20 12:51:19.491617,2026-11-20 12:51:22.655942,,no,yes,no,no,Manual; FAILED,yes
+88,60,APP01,restart_docker_service,manual,MANUAL,succeeded,SUCCESS,passed,1,,2026-11-20 13:00:44.988239,2026-11-20 13:00:51.001448,,no,yes,no,no,Manual; SUCCESS,yes
+89,61,APP01,restart_container,auto,AUTO,failed,EXECUTION_FAILED,skipped,1,,2026-11-20 13:03:14.717252,2026-11-20 13:03:18.184105,execution_failed,yes,no,no,no,Automatic; FAILED,yes
+90,61,APP01,restart_container,auto,AUTO,failed,MANUAL_REQUIRED,skipped,2,89,2026-11-20 13:03:26.082200,2026-11-20 13:03:28.802820,retry_limit,yes,no,yes,no,Automatic; MANUAL_REQUIRED; Retry,yes
+91,62,APP01,restart_docker_service,manual,MANUAL,succeeded,SUCCESS,passed,1,,2026-11-20 13:05:31.072401,2026-11-20 13:05:36.889866,,no,yes,no,no,Manual; SUCCESS,yes
+92,63,AZURE01,reboot_server,manual,MANUAL,succeeded,SUCCESS,passed,1,,2026-11-20 13:11:15.371192,2026-11-20 13:12:20.293884,,no,yes,no,no,Manual; SUCCESS,yes
+93,69,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-28 07:53:57.719321,2026-11-28 07:54:03.454600,success,yes,no,no,no,Automatic; SUCCESS,yes
+94,70,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-28 08:01:05.393124,2026-11-28 08:01:11.495087,success,yes,no,no,no,Automatic; SUCCESS,yes
+95,71,APP01,restart_container,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-28 08:03:05.401459,2026-11-28 08:03:10.808628,success,yes,no,no,no,Automatic; SUCCESS,yes
+96,72,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-28 08:03:26.573443,2026-11-28 08:03:32.137258,success,yes,no,no,no,Automatic; SUCCESS,yes
+97,73,WEB01,restart_nginx,manual,MANUAL,succeeded,SUCCESS,passed,1,,2026-11-28 08:03:55.377366,2026-11-28 08:04:00.704442,,no,yes,no,no,Manual; SUCCESS,yes
+98,74,APP01,restart_container,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-28 08:05:23.153784,2026-11-28 08:05:28.735659,success,yes,no,no,no,Automatic; SUCCESS,yes
+99,75,WIN01,restart_windows_exporter,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-28 08:07:16.002178,2026-11-28 08:07:22.613754,success,yes,no,no,no,Automatic; SUCCESS,yes
+100,76,AZURE01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-28 08:09:43.920581,2026-11-28 08:09:53.970038,success,yes,no,no,no,Automatic; SUCCESS,yes
+101,77,APP01,restart_container,auto,AUTO,failed,EXECUTION_FAILED,skipped,1,,2026-11-28 08:14:53.482230,2026-11-28 08:14:58.235509,execution_failed,yes,no,no,no,Automatic; FAILED,yes
+102,77,APP01,restart_container,auto,AUTO,failed,MANUAL_REQUIRED,skipped,2,101,2026-11-28 08:15:05.659296,2026-11-28 08:15:10.349587,retry_limit,yes,no,yes,no,Automatic; MANUAL_REQUIRED; Retry,yes
+103,77,APP01,restart_container,manual,MANUAL,failed,EXECUTION_FAILED,skipped,1,,2026-11-28 08:15:50.487291,2026-11-28 08:15:54.922774,,no,yes,no,no,Manual; FAILED,yes
+104,77,APP01,restart_container,manual,MANUAL,failed,EXECUTION_FAILED,skipped,1,,2026-11-28 08:45:14.140448,2026-11-28 08:45:19.195987,,no,yes,no,no,Manual; FAILED,yes
+105,78,APP01,restart_container,auto,AUTO,failed,EXECUTION_FAILED,skipped,1,,2026-11-28 08:49:01.207478,2026-11-28 08:49:06.082852,execution_failed,yes,no,no,no,Automatic; FAILED,yes
+106,78,APP01,restart_container,auto,AUTO,failed,MANUAL_REQUIRED,skipped,2,105,2026-11-28 08:49:16.963757,2026-11-28 08:49:21.267663,retry_limit,yes,no,yes,no,Automatic; MANUAL_REQUIRED; Retry,yes
+107,78,APP01,restart_container,manual,MANUAL,failed,EXECUTION_FAILED,skipped,1,,2026-11-28 08:51:01.898087,2026-11-28 08:51:06.701861,,no,yes,no,no,Manual; FAILED,yes
+108,86,APP01,restart_container,auto,AUTO,failed,EXECUTION_FAILED,skipped,1,,2026-11-28 14:12:55.960138,2026-11-28 14:13:01.309331,execution_failed,yes,no,no,no,Automatic; FAILED,yes
+109,86,APP01,restart_container,auto,AUTO,failed,MANUAL_REQUIRED,skipped,2,108,2026-11-28 14:13:12.173338,2026-11-28 14:13:16.613144,retry_limit,yes,no,yes,no,Automatic; MANUAL_REQUIRED; Retry,yes
+110,87,APP01,restart_container,auto,AUTO,failed,EXECUTION_FAILED,skipped,1,,2026-11-28 14:30:50.468369,2026-11-28 14:30:55.267344,execution_failed,yes,no,no,no,Automatic; FAILED,yes
+111,87,APP01,restart_container,auto,AUTO,failed,MANUAL_REQUIRED,skipped,2,110,2026-11-28 14:31:05.940722,2026-11-28 14:31:10.357440,retry_limit,yes,no,yes,no,Automatic; MANUAL_REQUIRED; Retry,yes
+112,87,APP01,restart_container,manual,MANUAL,failed,EXECUTION_FAILED,skipped,1,,2026-11-28 14:31:41.252361,2026-11-28 14:31:45.818687,,no,yes,no,no,Manual; FAILED,yes
+113,87,APP01,restart_container,manual,MANUAL,failed,EXECUTION_FAILED,skipped,1,,2026-11-28 14:32:08.316086,2026-11-28 14:32:12.736305,,no,yes,no,no,Manual; FAILED,yes
+114,88,APP01,restart_docker_service,manual,MANUAL,succeeded,SUCCESS,passed,1,,2026-11-28 14:50:14.132708,2026-11-28 14:50:22.055561,,no,yes,no,no,Manual; SUCCESS,yes
+115,89,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-28 14:54:01.260367,2026-11-28 14:54:09.371698,success,yes,no,no,no,Automatic; SUCCESS,yes
+116,91,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-28 15:21:48.580939,2026-11-28 15:21:55.145444,success,yes,no,no,no,Automatic; SUCCESS,yes
+117,91,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-11-28 15:21:48.582864,2026-11-28 15:21:54.934823,success,yes,no,no,no,Automatic; SUCCESS,yes
+118,97,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-12-04 13:59:06.999381,2026-12-04 13:59:11.400278,success,yes,no,no,no,Automatic; SUCCESS,yes
+119,96,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-12-04 13:59:06.873287,2026-12-04 13:59:11.438391,success,yes,no,no,no,Automatic; SUCCESS,yes
+120,98,WIN01,restart_windows_exporter,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-12-04 14:02:03.330656,2026-12-04 14:02:09.371966,success,yes,no,no,no,Automatic; SUCCESS,yes
+121,99,AZURE01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-12-04 14:04:20.361383,2026-12-04 14:04:28.507565,success,yes,no,no,no,Automatic; SUCCESS,yes
+122,100,WIN01,restart_windows_exporter,manual,MANUAL,succeeded,SUCCESS,passed,1,,2026-12-04 14:12:08.596062,2026-12-04 14:12:13.670724,,no,yes,no,no,Manual; SUCCESS,yes
+123,101,AZURE01,reboot_server,manual,MANUAL,failed,VERIFICATION_FAILED,failed,1,,2026-12-04 14:25:25.116016,2026-12-04 14:26:07.068823,,no,yes,no,no,Manual; VERIFICATION_FAILED,yes
+124,101,AZURE01,restart_nginx,manual,MANUAL,succeeded,SUCCESS,passed,1,,2026-12-04 14:34:06.236711,2026-12-04 14:34:14.684802,,no,yes,no,no,Manual; SUCCESS,yes
+125,103,AZURE01,reboot_server,manual,MANUAL,failed,VERIFICATION_FAILED,failed,1,,2026-12-04 14:35:42.194369,2026-12-04 14:36:29.056413,,no,yes,no,no,Manual; VERIFICATION_FAILED,yes
+126,103,AZURE01,reboot_server,manual,MANUAL,succeeded,SUCCESS,passed,1,,2026-12-04 14:50:36.799205,2026-12-04 14:51:20.640631,,no,yes,no,no,Manual; SUCCESS,yes
+127,104,AZURE01,reboot_server,manual,MANUAL,succeeded,SUCCESS,passed,1,,2026-12-04 15:00:20.905166,2026-12-04 15:01:19.234817,,no,yes,no,no,Manual; SUCCESS,yes
+128,107,WIN01,restart_windows_exporter,auto,AUTO,failed,EXECUTION_FAILED,skipped,1,,2026-12-16 12:34:10.898219,2026-12-16 12:34:23.541537,execution_failed,yes,no,no,no,Automatic; FAILED,yes
+129,107,WIN01,restart_windows_exporter,auto,AUTO,succeeded,SUCCESS,passed,2,128,2026-12-16 12:34:30.668574,2026-12-16 12:34:38.567197,success,yes,no,yes,no,Automatic; SUCCESS; Retry,yes
+130,109,WIN01,restart_windows_exporter,manual,MANUAL,succeeded,SUCCESS,passed,1,,2026-12-16 12:38:21.387141,2026-12-16 12:38:27.874715,,no,yes,no,no,Manual; SUCCESS,yes
+131,110,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-12-16 12:48:55.432663,2026-12-16 12:48:59.566173,success,yes,no,no,no,Automatic; SUCCESS,yes
+132,111,APP01,restart_docker_service,manual,MANUAL,failed,VERIFICATION_FAILED,failed,1,,2026-12-16 12:53:16.414911,2026-12-16 12:53:33.822732,,no,yes,no,no,Manual; VERIFICATION_FAILED,yes
+133,111,APP01,restart_docker_service,manual,MANUAL,failed,VERIFICATION_FAILED,failed,1,,2026-12-16 12:53:46.511438,2026-12-16 12:54:02.992232,,no,yes,no,no,Manual; VERIFICATION_FAILED,yes
+134,111,APP01,restart_docker_service,manual,MANUAL,failed,VERIFICATION_FAILED,failed,1,,2026-12-16 12:54:08.484163,2026-12-16 12:54:25.022554,,no,yes,no,no,Manual; VERIFICATION_FAILED,yes
+135,111,APP01,restart_docker_service,manual,MANUAL,failed,VERIFICATION_FAILED,failed,1,,2026-12-16 12:54:59.212341,2026-12-16 12:55:15.617795,,no,yes,no,no,Manual; VERIFICATION_FAILED,yes
+136,111,APP01,restart_docker_service,manual,MANUAL,failed,VERIFICATION_FAILED,failed,1,,2026-12-16 12:55:54.013707,2026-12-16 12:56:10.484195,,no,yes,no,no,Manual; VERIFICATION_FAILED,yes
+137,112,APP01,restart_container,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-12-16 13:08:14.792090,2026-12-16 13:08:18.595302,success,yes,no,no,no,Automatic; SUCCESS,yes
+138,113,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-12-16 13:10:11.043469,2026-12-16 13:10:15.438872,success,yes,no,no,no,Automatic; SUCCESS,yes
+139,114,APP01,restart_container,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-12-16 13:10:40.106878,2026-12-16 13:10:44.142228,success,yes,no,no,no,Automatic; SUCCESS,yes
+140,119,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-12-20 13:15:23.849630,2026-12-20 13:15:27.427637,success,yes,no,no,no,Automatic; SUCCESS,yes
+141,120,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-12-20 13:19:06.637561,2026-12-20 13:19:09.815219,success,yes,no,no,no,Automatic; SUCCESS,yes
+142,121,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-12-20 13:22:22.403252,2026-12-20 13:22:25.518922,success,yes,no,no,no,Automatic; SUCCESS,yes
+143,122,WEB01,restart_nginx,manual,MANUAL,succeeded,SUCCESS,passed,1,,2026-12-20 13:42:24.318785,2026-12-20 13:42:28.080791,,no,yes,no,no,Manual; SUCCESS,yes
+144,123,WEB01,restart_nginx,manual,MANUAL,succeeded,SUCCESS,passed,1,,2026-12-20 13:44:44.491746,2026-12-20 13:44:48.347473,,no,yes,no,no,Manual; SUCCESS,yes
+145,124,WEB01,restart_nginx,auto,AUTO,succeeded,SUCCESS,passed,1,,2026-12-20 13:51:42.191400,2026-12-20 13:51:45.697080,success,yes,no,no,no,Automatic; SUCCESS,yes
