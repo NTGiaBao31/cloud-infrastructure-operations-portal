@@ -22,9 +22,9 @@ Ngày 18/12, 19/12, 20/12 trên bảng này lấy từ phiếu UAT. Timeline đi
 
 | Ngày | Công việc | Số giờ | Kết quả | Commit |
 | --- | --- | --- | --- | --- |
-| 27/12 | Rà soát UAT với yêu cầu GVHD |  | Dùng lại hồ sơ U01–U08. Ghi phần phiếu chưa giao | Xem báo cáo tuần 14 |
-| 27/12 | Lập bảng giờ làm việc tuần 13 và tuần 14 |  | Khung bảng đã có. Số giờ chờ điền | Xem báo cáo tuần 14 |
-| 27/12 | Rà soát Application trước bảo vệ |  | Portal, RBAC, Auto-remediation bật. Lab đang không tới được | Xem báo cáo tuần 14 |
-| 27/12 | Soạn kịch bản demo Application |  | 7 kịch bản | Xem báo cáo tuần 14 |
-| 28/12 | Giải thích timeline UAT, xuất phiếu, phân tích lại M06, rà soát nhật ký AI |  | UAT còn hạn chế dữ liệu gốc. M06 = 36/117, chưa đạt 90% | Xem báo cáo tuần 14 |
+| 27/12 | Rà soát UAT với yêu cầu GVHD |  | Dùng lại hồ sơ U01–U08. Ghi phần phiếu chưa giao | `d1c6a49` |
+| 27/12 | Lập bảng giờ làm việc tuần 13 và tuần 14 |  | Khung bảng đã có. Số giờ chờ điền | `d1c6a49` |
+| 27/12 | Rà soát Application trước bảo vệ |  | Portal, RBAC, Auto-remediation bật. Lab đang không tới được | `d1c6a49` |
+| 27/12 | Soạn kịch bản demo Application |  | 7 kịch bản | `d1c6a49` |
+| 28/12 | Giải thích timeline UAT, xuất phiếu, phân tích lại M06, rà soát nhật ký AI |  | UAT còn hạn chế dữ liệu gốc. M06 = 36/117, chưa đạt 90% | `d1c6a49` |
 |  | Chuẩn bị bảo vệ: slide Application |  | Để sau |  |

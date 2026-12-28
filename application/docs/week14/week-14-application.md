@@ -66,11 +66,11 @@ Luận văn ngày 23/12 vẫn ghi UAT chưa có người tham gia. Cần sửa, 
 
 ## GitHub
 
-Link commit điền sau khi push.
-
-| Kết quả | Commit |
-| --- | --- |
-| Hồ sơ tuần 14, UAT, M06, nhật ký AI | Chưa push lúc viết mục này |
+| Kết quả | Link | Commit |
+| --- | --- | --- |
+| Hồ sơ tuần 14 trên repo nhóm | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/tree/d1c6a495d14a5308630f48b4fb2acd3f46557187/application/docs/week14 | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/commit/d1c6a495d14a5308630f48b4fb2acd3f46557187 |
+| Nhật ký AI tuần 14 | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/blob/d1c6a495d14a5308630f48b4fb2acd3f46557187/docs/ai-usage/application/week-14-application-ai.md | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/commit/d1c6a495d14a5308630f48b4fb2acd3f46557187 |
+| Hồ sơ tuần 14 trên repo cá nhân | https://github.com/NTGiaBao31/cloud-infrastructure-operations-portal/tree/c89709f24e2857130bb03d172b5ec6bc746b2de2/application/docs/week14 | https://github.com/NTGiaBao31/cloud-infrastructure-operations-portal/commit/c89709f24e2857130bb03d172b5ec6bc746b2de2 |
 
 ## Việc còn lại
 
