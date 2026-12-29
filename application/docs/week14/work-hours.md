@@ -26,7 +26,7 @@ Ngày 18/12, 19/12, 20/12 trên bảng này lấy từ phiếu UAT. Timeline đi
 | 27/12 | Rà soát Application trước bảo vệ | 1,5 giờ (ước tính) | Portal, RBAC, Auto-remediation bật. Lab đang không tới được | `9714a98` |
 | 27/12 | Soạn kịch bản demo Application | 1,5 giờ (ước tính) | 7 kịch bản | `9714a98` |
 | 28/12 | Giải thích timeline UAT, xuất phiếu, phân tích lại M06, rà soát nhật ký AI | 3 giờ (ước tính) | Giữ hạn chế dữ liệu UAT. M06 = 36/117 = 30,77%, phân tích bổ sung sau luận văn | `9714a98` |
-| 29/12 | Điền giờ ước tính, sửa chỗ luận văn UAT, chốt báo cáo tuần 14 | 1 giờ (ước tính) | Báo cáo tuần 14 đã chốt phần Application hiện tại | Chốt cùng đợt này |
+| 29/12 | Điền giờ ước tính, sửa chỗ luận văn UAT, chốt báo cáo tuần 14 | 1 giờ (ước tính) | Báo cáo tuần 14 đã chốt phần Application hiện tại | `46b98d9`, `8be79f4` |
 | | Chuẩn bị bảo vệ: slide Application | Để sau | 7 slide chưa làm | |
 | | **Tổng tuần 14 đến 29/12** | **9 giờ (ước tính)** | Chưa gồm slide | |
 

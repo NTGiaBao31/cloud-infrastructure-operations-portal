@@ -75,7 +75,8 @@ Không phát triển thêm chức năng. Không test lại các phần đã đ�
 | Hồ sơ tuần 14 trên repo nhóm | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/tree/9714a980f6b88112b26a41e37c67cd74d7a19c75/application/docs/week14 | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/commit/9714a980f6b88112b26a41e37c67cd74d7a19c75 |
 | Nhật ký AI tuần 14 | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/blob/9714a980f6b88112b26a41e37c67cd74d7a19c75/docs/ai-usage/application/week-14-application-ai.md | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/commit/9714a980f6b88112b26a41e37c67cd74d7a19c75 |
 | Hồ sơ tuần 14 trên repo cá nhân | https://github.com/NTGiaBao31/cloud-infrastructure-operations-portal/tree/c89709f24e2857130bb03d172b5ec6bc746b2de2/application/docs/week14 | https://github.com/NTGiaBao31/cloud-infrastructure-operations-portal/commit/c89709f24e2857130bb03d172b5ec6bc746b2de2 |
-| Chốt giờ làm việc, UAT trên PDF luận văn, M06 bổ sung | Điền sau commit đợt này | Điền sau commit đợt này |
+| Chốt giờ làm việc, UAT trên PDF luận văn, M06 bổ sung trên repo nhóm | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/tree/46b98d9f9337ef1127f5d1e84064f139d0fe2ad9/application/docs/week14 | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/commit/46b98d9f9337ef1127f5d1e84064f139d0fe2ad9 |
+| Chốt giờ làm việc, UAT trên PDF luận văn, M06 bổ sung trên repo cá nhân | https://github.com/NTGiaBao31/cloud-infrastructure-operations-portal/tree/8be79f4bfa8a1627121b21850f7107fb8c08efcc/application/docs/week14 | https://github.com/NTGiaBao31/cloud-infrastructure-operations-portal/commit/8be79f4bfa8a1627121b21850f7107fb8c08efcc |
 
 ## Việc còn lại
 
