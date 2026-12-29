@@ -1,20 +1,19 @@
 # Bảng giờ làm việc
 
-Cột Số giờ để trống. Không suy ra giờ từ thời điểm commit. Điền số giờ thực tế sau khi đối chiếu lịch làm việc.
-
-Ghi cả lập trình, kiểm thử, xử lý lỗi, viết tài liệu và chuẩn bị bảo vệ.
+Số giờ dưới đây là ước tính theo thời gian làm việc thực tế của từng đầu việc: lập trình, kiểm thử, xử lý lỗi, viết tài liệu và chuẩn bị bảo vệ. Không suy giờ từ thời điểm commit. Cách ghi giống bảng phân công chung: ghi rõ `(ước tính)`.
 
 ## Tuần 13
 
 | Ngày | Công việc | Số giờ | Kết quả | Commit |
 | --- | --- | --- | --- | --- |
-| 17/12 | Rà soát chất lượng mã, Bandit, pip-audit, coverage, CI/CD và số liệu remediation |  | Suite 145 passed. Coverage 79%. Báo cáo tuần 13 | `6d38c77`, `92cca90` |
-| 18/12 | Thực nghiệm UAT vai trò Viewer, U01 và U02 |  | 4 tác vụ Success | Hồ sơ `docs/user-evaluation` |
-| 19/12 | Thực nghiệm UAT vai trò Operator, U03 đến U05 |  | 12 tác vụ Success | Hồ sơ `docs/user-evaluation` |
-| 20/12 | Thực nghiệm UAT vai trò Admin, U06 đến U08. Đo Manual và Auto trên WEB01 |  | 6 tác vụ Success. Job 143, 144 Manual SUCCESS. Job 145 Auto SUCCESS | `92cca90` |
-| 20/12 | Tổng hợp phiếu UAT, tính chỉ số, ghi phản hồi |  | 8 người, 22/22 Success, Satisfaction 4.58 | Hồ sơ evaluation trên repo nhóm |
-| 21/12 | Bổ sung phản hồi UAT. Thêm công tắc Auto-remediation trên trang Alerts. Chụp ảnh trước và sau |  | IMP-02. Auto-remediation bật lại sau kiểm thử | `0e06bba`, `52cd5bf` |
-|  | Viết tài liệu tuần 13 và nhật ký AI |  | Báo cáo tuần 13 | `9ce09e4`, `95ee7df` |
+| 17/12 | Rà soát chất lượng mã, Bandit, pip-audit, coverage, CI/CD và số liệu remediation | 4 giờ (ước tính) | Suite 145 passed. Coverage 79%. Báo cáo tuần 13 | `6d38c77`, `92cca90` |
+| 18/12 | Thực nghiệm UAT vai trò Viewer, U01 và U02 | 1 giờ (ước tính) | 4 tác vụ Success | Hồ sơ `docs/user-evaluation` |
+| 19/12 | Thực nghiệm UAT vai trò Operator, U03 đến U05 | 1,5 giờ (ước tính) | 12 tác vụ Success | Hồ sơ `docs/user-evaluation` |
+| 20/12 | Thực nghiệm UAT vai trò Admin, U06 đến U08. Đo Manual và Auto trên WEB01 | 2,5 giờ (ước tính) | 6 tác vụ Success. Job 143, 144 Manual SUCCESS. Job 145 Auto SUCCESS | `92cca90` |
+| 20/12 | Tổng hợp phiếu UAT, tính chỉ số, ghi phản hồi | 1 giờ (ước tính) | 8 người, 22/22 Success, Satisfaction 4.58 | Hồ sơ evaluation trên repo nhóm |
+| 21/12 | Bổ sung phản hồi UAT. Thêm công tắc Auto-remediation trên trang Alerts. Chụp ảnh trước và sau | 2,5 giờ (ước tính) | IMP-02. Auto-remediation bật lại sau kiểm thử | `0e06bba`, `52cd5bf` |
+| 20/12–21/12 | Viết tài liệu tuần 13 và nhật ký AI | 1,5 giờ (ước tính) | Báo cáo tuần 13 | `9ce09e4`, `95ee7df` |
+| | **Tổng tuần 13** | **14 giờ (ước tính)** | | |
 
 Ngày 18/12, 19/12, 20/12 trên bảng này lấy từ phiếu UAT. Timeline điền phiếu nằm ở [uat-timeline.md](uat-timeline.md).
 
@@ -22,9 +21,13 @@ Ngày 18/12, 19/12, 20/12 trên bảng này lấy từ phiếu UAT. Timeline đi
 
 | Ngày | Công việc | Số giờ | Kết quả | Commit |
 | --- | --- | --- | --- | --- |
-| 27/12 | Rà soát UAT với yêu cầu GVHD |  | Dùng lại hồ sơ U01–U08. Ghi phần phiếu chưa giao | `9714a98` |
-| 27/12 | Lập bảng giờ làm việc tuần 13 và tuần 14 |  | Khung bảng đã có. Số giờ chờ điền | `9714a98` |
-| 27/12 | Rà soát Application trước bảo vệ |  | Portal, RBAC, Auto-remediation bật. Lab đang không tới được | `9714a98` |
-| 27/12 | Soạn kịch bản demo Application |  | 7 kịch bản | `9714a98` |
-| 28/12 | Giải thích timeline UAT, xuất phiếu, phân tích lại M06, rà soát nhật ký AI |  | UAT còn hạn chế dữ liệu gốc. M06 = 36/117, chưa đạt 90% | `9714a98` |
-|  | Chuẩn bị bảo vệ: slide Application |  | Để sau |  |
+| 27/12 | Rà soát UAT với yêu cầu GVHD | 1,5 giờ (ước tính) | Dùng lại hồ sơ U01–U08. Ghi phần phiếu chưa giao | `9714a98` |
+| 27/12 | Lập bảng giờ làm việc tuần 13 và tuần 14 | 0,5 giờ (ước tính) | Khung bảng đã có | `9714a98` |
+| 27/12 | Rà soát Application trước bảo vệ | 1,5 giờ (ước tính) | Portal, RBAC, Auto-remediation bật. Lab đang không tới được | `9714a98` |
+| 27/12 | Soạn kịch bản demo Application | 1,5 giờ (ước tính) | 7 kịch bản | `9714a98` |
+| 28/12 | Giải thích timeline UAT, xuất phiếu, phân tích lại M06, rà soát nhật ký AI | 3 giờ (ước tính) | Giữ hạn chế dữ liệu UAT. M06 = 36/117 = 30,77%, phân tích bổ sung sau luận văn | `9714a98` |
+| 29/12 | Điền giờ ước tính, sửa chỗ luận văn UAT, chốt báo cáo tuần 14 | 1 giờ (ước tính) | Báo cáo tuần 14 đã chốt phần Application hiện tại | Chốt cùng đợt này |
+| | Chuẩn bị bảo vệ: slide Application | Để sau | 7 slide chưa làm | |
+| | **Tổng tuần 14 đến 29/12** | **9 giờ (ước tính)** | Chưa gồm slide | |
+
+Tổng tuần 14 chưa gồm 7 slide Application.

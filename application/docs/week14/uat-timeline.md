@@ -66,6 +66,6 @@ Nguồn thu thập thực tế còn lại là hai phiếu Markdown:
 2. Ngày 18/12, 19/12, 20/12 trên phiếu không kiểm được bằng timestamp độc lập.
 3. Phiếu được điền ngày 21/12, sau khi báo cáo tuần 13 đã ghi chưa có người tham gia.
 4. Không tổ chức phiên bổ sung ngày 28/12. Lab ngày 27/12 không tới được, và không có người tham gia mới để ghi ngày thực tế.
-5. Luận văn `KLTN_draft.docx` ngày 23/12 vẫn ghi UAT chưa có người tham gia. Cần sửa theo hồ sơ này, đồng thời giữ các hạn chế ở trên.
+5. Bản PDF luận văn cuối đã có kết quả UAT ở trang 141, 143 và 165. Bản `KLTN_draft.docx` ngày 23/12 là bản thảo cũ. Hạn chế dữ liệu gốc ở mục 1–4 vẫn giữ.
 
 Không dùng số giả để lấp các hạn chế này.

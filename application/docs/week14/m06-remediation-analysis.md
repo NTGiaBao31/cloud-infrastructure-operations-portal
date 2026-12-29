@@ -2,6 +2,8 @@
 
 Ngày xuất: 28/12/2026. Nguồn: `instance/portal.db`. Không xóa job hay incident.
 
+Đây là kết quả phân tích bổ sung ngày 28/12, sau khi hoàn thiện luận văn. Giữ nguyên 36/117 = 30,77%. Không thay số liệu đã chốt trong luận văn.
+
 File chi tiết:
 
 - [remediation-job-details.csv](remediation-job-details.csv)
@@ -49,12 +51,12 @@ Không loại incident thất bại để nâng tỷ lệ.
 
 | Cách tính | Tử số | Mẫu số | Tỷ lệ | So với ≥ 90% |
 | --- | --- | --- | --- | --- |
-| M06 theo cam kết, đơn vị Incident | 36 | 117 | 30.77% | Chưa đạt |
+| M06 theo cam kết, đơn vị Incident | 36 | 117 | 30,77% | Chưa đạt |
 | Chỉ incident LOW, không gồm 4 incident `blocked` INC-082 đến INC-085 | 36 | 113 | 31.86% | Chưa đạt |
 | Chỉ incident đã có job Auto | 36 | 56 | 64.29% | Chưa đạt |
 | Số lịch sử theo Job | 54 | 135 | 40.00% | Không dùng làm M06 |
 
-Kết quả thực tế vẫn dưới 90%. Ghi nhận chưa đạt.
+Kết quả thực tế vẫn dưới 90%. Ghi nhận chưa đạt. Kết quả chính thức của lần phân tích bổ sung này là 36/117 = 30,77%.
 
 36 incident thành công: 1, 5, 6, 7, 11, 19, 20, 21, 22, 29, 42, 51, 56, 57, 69, 70, 71, 72, 74, 75, 76, 89, 91, 96, 97, 98, 99, 107, 110, 112, 113, 114, 119, 120, 121, 124.
 

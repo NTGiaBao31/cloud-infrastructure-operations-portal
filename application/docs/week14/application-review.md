@@ -61,9 +61,9 @@ Dashboard hiện 5 máy lab, 4 alert, backend Prometheus down vì lab tắt. Aud
 
 ## Đối chiếu số liệu với luận văn đã nộp
 
-Đối chiếu với `KLTN_draft.docx` ngày 23/12.
+Đối chiếu với bản PDF luận văn cuối. Bản `KLTN_draft.docx` ngày 23/12 chỉ dùng để biết bản thảo cũ.
 
-| Số liệu | Luận văn | Hiện tại | Khớp |
+| Số liệu | Luận văn PDF cuối | Hiện tại | Khớp |
 | --- | --- | --- | --- |
 | Pytest | 145 passed, 0 failed | Không chạy lại suite | Giữ số tuần 13 |
 | Coverage | 3.945/5.004 (79%) | Không đo lại | Giữ số tuần 13 |
@@ -71,8 +71,8 @@ Dashboard hiện 5 máy lab, 4 alert, backend Prometheus down vì lab tắt. Aud
 | Auto | 85 job Auto, 62,04% | Không xuất lại CSV | Giữ số tuần 13 |
 | INC-111 | OPEN | OPEN | Khớp |
 | Job 143, 144, 145 | Manual rồi Auto SUCCESS | Vẫn SUCCESS | Khớp |
-| UAT | Chưa có người tham gia | 8 người, 22/22, Satisfaction 4.58 | Chưa khớp. Cần sửa luận văn |
-| Công tắc Auto-remediation | Use case Admin bật tắt tự khắc phục | Đã có trên trang Alerts | Luận văn cần dẫn IMP-02 nếu chưa có |
+| UAT | Trang 141, 143 và 165: 8 người, 22/22, Satisfaction 4,58 | 8 người, 22/22, Satisfaction 4.58 | Khớp |
+| Công tắc Auto-remediation | Use case Admin bật tắt tự khắc phục | Đã có trên trang Alerts | Khớp với IMP-02 |
 
 ## Lỗi ảnh hưởng demo
 

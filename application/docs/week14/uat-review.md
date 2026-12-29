@@ -40,6 +40,8 @@ U09 và U10 không có phiên. Không điền số cho hai mã này.
 
 U05 yêu cầu nút bật tắt Auto Remediation. Admin dùng Turn off / Turn on trên trang Alerts. Khi tắt, monitoring và Incident vẫn chạy. Ảnh trước và sau nằm trong hồ sơ evaluation. Các góp ý Dashboard, font màu, khác biệt Operator/Admin, nút quay lại và độ trễ trang chưa sửa.
 
-## Chỗ luận văn chưa khớp
+## Đối chiếu với bản PDF luận văn cuối
 
-Bản `KLTN_draft.docx` ngày 23/12, mục UAT và Phụ lục D, vẫn ghi chưa có người tham gia nên chưa có thời gian, tỷ lệ hoàn thành và mức hài lòng. Phiếu U01–U08 đã công bố ngày 21/12. Khi sửa luận văn cần đưa số U01–U08 và ghi hạn chế: không có export Google Forms, ngày phiên trên phiếu chưa đối chiếu được bằng timestamp độc lập. Chi tiết ở [uat-timeline.md](uat-timeline.md).
+Bản PDF cuối đã có kết quả UAT ở trang 141, 143 và 165. Các trang đó ghi người tham gia U01–U08, 22/22 Success, thời gian trung bình 01:28 và mức hài lòng 4,58. Bản `KLTN_draft.docx` ngày 23/12 là bản thảo cũ, không dùng để kết luận luận văn chưa có UAT.
+
+Hạn chế dữ liệu gốc vẫn giữ: không có export Google Forms, ngày phiên trên phiếu chưa đối chiếu được bằng timestamp độc lập. Chi tiết ở [uat-timeline.md](uat-timeline.md).
