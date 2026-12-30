@@ -23,3 +23,7 @@ Slide Application đang làm riêng.
 | [screenshots/README.md](screenshots/README.md) | Chưa có ảnh mới ngày 30/12 |
 
 Lab và portal ngày 30/12 DOWN. Chưa tổ chức UAT bổ sung. M06 giữ 36/117 = 30,77%.
+
+GitHub nhóm `main`: https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/tree/b5b5be4357204d393ac4dd000d3dbbcfd8807246/application/docs/week15
+
+GitHub nhóm `application`: https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/tree/ff3d045b5dfe510a5ad5179fb4a556447048c564/application/docs/week15

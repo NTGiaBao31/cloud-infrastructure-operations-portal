@@ -97,7 +97,9 @@ Bảng đầy đủ: [work-hours.md](work-hours.md).
 
 | Kết quả | Link | Commit |
 | --- | --- | --- |
-| Hồ sơ tuần 15 | Điền sau commit | Điền sau commit |
+| Hồ sơ tuần 15 trên repo nhóm, nhánh `main` | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/tree/b5b5be4357204d393ac4dd000d3dbbcfd8807246/application/docs/week15 | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/commit/b5b5be4357204d393ac4dd000d3dbbcfd8807246 |
+| Hồ sơ tuần 15 trên repo nhóm, nhánh `application` | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/tree/ff3d045b5dfe510a5ad5179fb4a556447048c564/application/docs/week15 | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/commit/ff3d045b5dfe510a5ad5179fb4a556447048c564 |
+| Hồ sơ tuần 15 trên repo cá nhân | https://github.com/NTGiaBao31/cloud-infrastructure-operations-portal/tree/cff22bc6e7820dc0d4d6a7b6d8c1c223914f0404/application/docs/week15 | https://github.com/NTGiaBao31/cloud-infrastructure-operations-portal/commit/cff22bc6e7820dc0d4d6a7b6d8c1c223914f0404 |
 
 ## Việc còn lại
 
