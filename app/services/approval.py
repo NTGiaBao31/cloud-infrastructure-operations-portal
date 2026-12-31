@@ -45,13 +45,16 @@ def can_request(actor, action_key):
 
 
 def can_decide(actor, approval):
-    """Only an admin decides MEDIUM and HIGH. Operator cannot approve."""
+    """Only an admin decides MEDIUM and HIGH. The requester cannot decide their own request."""
     role = getattr(actor, "role", None)
+    actor_id = getattr(actor, "id", None)
+    requester_id = getattr(approval, "requester_id", None) if approval is not None else None
     return bool(
         approval is not None
         and role == "admin"
         and approval.status == PENDING
         and approval.risk in {"MEDIUM", "HIGH"}
+        and (requester_id is None or actor_id != requester_id)
     )
 
 
@@ -331,6 +334,14 @@ def _identity(actor):
 
 
 def _denial_message(actor, approval):
+    actor_id = getattr(actor, "id", None)
+    requester_id = getattr(approval, "requester_id", None)
+    if (
+        getattr(actor, "role", None) == "admin"
+        and requester_id is not None
+        and actor_id == requester_id
+    ):
+        return "Self-approval is not allowed. A different admin must decide this request."
     role = (getattr(actor, "role", None) or "unknown").capitalize()
     return f"Permission denied for {role} role"
 

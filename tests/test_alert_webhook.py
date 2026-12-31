@@ -2,6 +2,7 @@ from sqlalchemy import func, select
 
 from app.extensions import db
 from app.models import Alert, AuditLog
+from tests.conftest import post_webhook
 
 
 def _payload(status, instance="192.168.10.11:9100", fingerprint="am-web01-down"):
@@ -28,7 +29,7 @@ def _payload(status, instance="192.168.10.11:9100", fingerprint="am-web01-down")
 
 
 def test_webhook_is_public_and_maps_web01(seeded, client):
-    response = client.post("/api/alerts/webhook", json=_payload("firing"))
+    response = post_webhook(client, _payload("firing"))
     assert response.status_code == 202
     with seeded.app_context():
         alert = db.session.scalar(select(Alert).where(Alert.fingerprint == "am-web01-down"))
@@ -44,8 +45,8 @@ def test_webhook_is_public_and_maps_web01(seeded, client):
 
 
 def test_webhook_resolves_without_duplicate(seeded, client):
-    client.post("/api/alerts/webhook", json=_payload("firing"))
-    again = client.post("/api/alerts/webhook", json=_payload("resolved"))
+    post_webhook(client, _payload("firing"))
+    again = post_webhook(client, _payload("resolved"))
     assert again.status_code == 202
     with seeded.app_context():
         count = db.session.scalar(select(func.count()).select_from(Alert).where(Alert.fingerprint == "am-web01-down"))
@@ -60,5 +61,5 @@ def test_webhook_resolves_without_duplicate(seeded, client):
 
 
 def test_webhook_rejects_bad_payload(client):
-    response = client.post("/api/alerts/webhook", json=["not", "an", "object"])
+    response = post_webhook(client, ["not", "an", "object"])
     assert response.status_code == 400

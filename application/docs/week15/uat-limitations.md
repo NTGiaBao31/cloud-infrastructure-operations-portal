@@ -1,6 +1,6 @@
 # Hạn chế UAT tuần 15
 
-Ngày ghi: 30/12/2026.
+Ngày ghi: 30/12/2026. Cập nhật ngày 31/12/2026.
 
 Thầy yêu cầu: khi Infra bật lab thì tổ chức UAT bổ sung nếu có người tham gia, lưu dữ liệu thực tế. Nếu không tổ chức được thì ghi rõ hạn chế.
 
@@ -21,6 +21,8 @@ Thầy yêu cầu: khi Infra bật lab thì tổ chức UAT bổ sung nếu có 
 Ba điều kiện đều chưa đủ. Không tổ chức phiên ngày 30/12. Không điền thời gian, kết quả hay phản hồi.
 
 Ngày 29/12 Application cũng không tổ chức được phiên mới vì lab và portal DOWN.
+
+Ngày 31/12/2026 lúc 18:08 lab và portal vẫn DOWN. Vẫn chưa có người tham gia mới. Không tổ chức phiên bổ sung. Chi tiết: [lab-check-2026-12-31.md](lab-check-2026-12-31.md), [uat-follow-up.md](uat-follow-up.md).
 
 ## Hạn chế giữ từ hồ sơ U01–U08
 

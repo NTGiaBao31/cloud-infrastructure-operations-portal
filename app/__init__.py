@@ -85,14 +85,19 @@ def create_app(test_config=None):
         except Exception:
             db.session.rollback()
 
+    from app.services.approval_expiry import start_approval_expiry
     from app.services.liveboard import start_live_board
 
     start_live_board(app)
+    start_approval_expiry(app)
 
     @app.get("/healthz")
     def healthz():
         try:
             db.session.execute(text("SELECT 1"))
+            from app.services.approval import expire_pending
+
+            expire_pending()
             database = "ok"
         except Exception:
             database = "error"

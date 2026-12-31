@@ -1,0 +1,5 @@
+Ngày chạy: 31/12/2026
+Lệnh: pip-audit -r requirements.txt
+
+Kết quả:
+No known vulnerabilities found

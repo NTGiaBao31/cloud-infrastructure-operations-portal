@@ -234,7 +234,7 @@ def test_operator_cannot_request_or_approve_a_high_risk_action(seeded, client, m
     assert still_denied.status_code == 403
     assert calls["count"] == 0
     post_csrf(client, "/logout", {}, page="/dashboard")
-    login(client, "admin")
+    login(client, "admin2")
     approved = post_csrf(
         client,
         f"/automation/approvals/{approval_id}/approve",

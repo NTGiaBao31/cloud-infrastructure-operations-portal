@@ -56,6 +56,7 @@ def seed_demo_data():
 def _seed_users(password):
     specs = [
         ("admin", "admin", _at(1)),
+        ("admin2", "admin", _at(1)),
         ("operator", "operator", _at(2)),
         ("viewer", "viewer", _at(3)),
     ]

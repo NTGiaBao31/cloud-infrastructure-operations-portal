@@ -12,7 +12,7 @@ from app.services.checklog import observe_hosts
 from app.services.prometheus import IntegrationStatus
 from app.services.recovery import consistency_findings
 from app.services.remediation import maybe_remediate
-from tests.conftest import login
+from tests.conftest import login, post_webhook
 
 
 def _server(name):
@@ -57,7 +57,7 @@ def _restart(app):
             "AUTO_REMEDIATION_ENABLED": False,
             "NOTIFY_ENABLED": False,
             "PROMETHEUS_BASE_URL": "http://127.0.0.1:9",
-            "ALERTMANAGER_WEBHOOK_TOKEN": None,
+            "ALERTMANAGER_WEBHOOK_TOKEN": "test-webhook-token",
         }
     )
 
@@ -230,7 +230,7 @@ def test_alertmanager_outage_is_recorded_and_alerts_resume(seeded, client, monke
         )
         down = db.session.scalar(select(AuditLog).where(AuditLog.action == "alertmanager.unavailable"))
         assert down is not None
-    response = client.post("/api/alerts/webhook", json={"alerts": "bad"})
+    response = post_webhook(client, {"alerts": "bad"})
     assert response.status_code == 400
     with seeded.app_context():
         kept = db.session.scalar(select(func.count()).select_from(Alert))
@@ -239,9 +239,9 @@ def test_alertmanager_outage_is_recorded_and_alerts_resume(seeded, client, monke
             raise RuntimeError("connection reset")
 
         monkeypatch.setattr("app.blueprints.webhooks.ingest_alertmanager_payload", broken)
-    failed = client.post(
-        "/api/alerts/webhook",
-        json={"alerts": [{"status": "firing", "labels": {"alertname": "NginxDown", "instance": "192.168.10.11:9100"}}]},
+    failed = post_webhook(
+        client,
+        {"alerts": [{"status": "firing", "labels": {"alertname": "NginxDown", "instance": "192.168.10.11:9100"}}]},
     )
     assert failed.status_code == 503
     with seeded.app_context():
@@ -259,9 +259,9 @@ def test_alertmanager_outage_is_recorded_and_alerts_resume(seeded, client, monke
         recovered = db.session.scalar(select(AuditLog).where(AuditLog.action == "alertmanager.recovered"))
         assert recovered is not None
     monkeypatch.undo()
-    resumed = client.post(
-        "/api/alerts/webhook",
-        json={
+    resumed = post_webhook(
+        client,
+        {
             "alerts": [
                 {
                     "status": "firing",

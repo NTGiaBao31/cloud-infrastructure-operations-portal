@@ -44,6 +44,8 @@
         <button class="btn btn-outline-danger" type="submit" id="reject-button">Reject</button>
       </form>
     </div>
+  {% elif approval.status == 'PENDING_APPROVAL' and approval.requester_id == current_user.id %}
+    <p class="text-secondary mt-3 mb-0">You cannot approve or reject your own request. A different admin must decide it.</p>
   {% elif approval.status == 'PENDING_APPROVAL' %}
     <p class="text-secondary mt-3 mb-0">This request is waiting for an admin. Operator cannot approve it.</p>
   {% endif %}

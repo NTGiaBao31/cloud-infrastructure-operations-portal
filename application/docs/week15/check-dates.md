@@ -20,5 +20,8 @@ Ngày 27/12 Infra vào được Azure Portal và đo Monitoring 4 giờ trên la
 | --- | --- | --- | --- |
 | Lab và portal trước UAT bổ sung | Application | 30/12/2026 | Lab DOWN. Portal DOWN. Chưa tổ chức UAT bổ sung |
 | Rà soát tác vụ UAT còn thiếu | Application | 30/12/2026 | Phiếu U01–U08 vẫn thiếu các tác vụ tuần 15. Không điền số mới |
+| Lab và portal trước UAT bổ sung | Application | 31/12/2026 | Lab DOWN. Portal DOWN. Chưa tổ chức UAT bổ sung |
+| Sửa Approval, Webhook, Timeout theo GVPB | Application | 31/12/2026 | Code và test tự động. Lab DOWN nên chưa đối chiếu Alertmanager thật |
+| Rà soát M02, M03, M06, M07, M08, M31 | Application | 31/12/2026 | Giữ M06 36/117. Không bổ sung số khi chưa đủ bằng chứng |
 
 M06 giữ kết quả phân tích bổ sung ngày 28/12: 36/117 = 30,77%. Tuần 15 không tính lại.

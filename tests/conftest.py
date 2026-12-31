@@ -32,7 +32,7 @@ def app(tmp_path, monkeypatch):
             "AUTOMATION_EXECUTOR": "mock",
             "AUTO_REMEDIATION_ENABLED": False,
             "GRAFANA_BASE_URL": "",
-            "ALERTMANAGER_WEBHOOK_TOKEN": None,
+            "ALERTMANAGER_WEBHOOK_TOKEN": "test-webhook-token",
             "PROBE_TIMEOUT_SECONDS": 0.2,
             "JOB_OUTPUT_MAX_CHARS": 4000,
             "SESSION_COOKIE_SECURE": False,
@@ -93,3 +93,10 @@ def post_csrf(client, url, data, page="/dashboard"):
     payload = dict(data)
     payload["csrf_token"] = token
     return client.post(url, data=payload)
+
+
+def post_webhook(client, payload, token="test-webhook-token"):
+    headers = {}
+    if token is not None:
+        headers["X-Webhook-Token"] = token
+    return client.post("/api/alerts/webhook", json=payload, headers=headers)

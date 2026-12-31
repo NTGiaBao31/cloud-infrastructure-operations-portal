@@ -19,20 +19,20 @@ def test_seed_is_idempotent_and_updates_natural_keys(app):
     first = runner.invoke(args=["seed-demo"])
     assert first.exit_code == 0
     with app.app_context():
-        assert _counts() == {"users": 3, "servers": 11, "alerts": 7, "jobs": 8, "audits": 12}
+        assert _counts() == {"users": 4, "servers": 11, "alerts": 7, "jobs": 8, "audits": 12}
         server = db.session.scalar(select(Server).where(Server.name == "db-01"))
         server.status = "online"
         db.session.commit()
     second = runner.invoke(args=["seed-demo"])
     assert second.exit_code == 0
     with app.app_context():
-        assert _counts() == {"users": 3, "servers": 11, "alerts": 7, "jobs": 8, "audits": 12}
+        assert _counts() == {"users": 4, "servers": 11, "alerts": 7, "jobs": 8, "audits": 12}
         server = db.session.scalar(select(Server).where(Server.name == "db-01"))
         assert server.status == "warning"
         azure = db.session.scalar(select(Server).where(Server.name == "azure-vm-01"))
         assert azure.azure_resource_id
         roles = {row.username: row.role for row in db.session.scalars(select(User))}
-        assert roles == {"admin": "admin", "operator": "operator", "viewer": "viewer"}
+        assert roles == {"admin": "admin", "admin2": "admin", "operator": "operator", "viewer": "viewer"}
 
 
 def test_seed_requires_password(app):

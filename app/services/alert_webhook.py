@@ -1,3 +1,4 @@
+import hmac
 from dataclasses import dataclass
 
 from flask import current_app
@@ -83,8 +84,11 @@ def ingest_alertmanager_payload(payload):
 def webhook_token_is_valid(header_token):
     expected = current_app.config.get("ALERTMANAGER_WEBHOOK_TOKEN")
     if not expected:
-        return True
-    return bool(header_token) and header_token == expected
+        return False
+    provided = header_token or ""
+    if len(provided) != len(expected):
+        return False
+    return hmac.compare_digest(provided, expected)
 
 
 def _from_alertmanager(item):

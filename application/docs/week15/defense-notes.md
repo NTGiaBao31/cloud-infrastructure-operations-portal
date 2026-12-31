@@ -62,7 +62,7 @@ M08 so sánh Manual và Auto dùng cùng buổi đo đó. Job chạy gần bằn
 
 Bản PDF luận văn cuối được yêu cầu ghi ngày 29/12 là đã có UAT ở trang 141, 143 và 165.
 
-Nói ngắn về hạn chế: không có file Forms gốc; ngày phiên trên phiếu chưa có timestamp độc lập; tuần 15 chưa chạy UAT bổ sung vì lab và portal ngày 30/12 đang tắt, chưa có người tham gia mới.
+Nói ngắn về hạn chế: không có file Forms gốc; ngày phiên trên phiếu chưa có timestamp độc lập; tuần 15 chưa chạy UAT bổ sung vì lab và portal ngày 30/12 và 31/12 đang tắt, chưa có người tham gia mới.
 
 IMP-02 công tắc Auto-remediation gắn góp ý U05, commit `0e06bba`. Các góp ý giao diện khác chưa sửa.
 
