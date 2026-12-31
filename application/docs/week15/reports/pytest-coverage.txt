@@ -1,10 +1,14 @@
 Ngày chạy: 31/12/2026
-Lệnh:
-python -m pytest -q --cov=app --cov-report=term-missing --cov-report=xml --cov-report=html
 
-Kết quả:
+Lần 1, sau khi sửa Approval, Webhook, Timeout:
+python -m pytest -q --cov=app --cov-report=term-missing --cov-report=xml --cov-report=html
 159 passed in 878.67s (0:14:38)
 TOTAL 5101 stmts, 1066 miss, 79%
+Failed: 0
+
+Lần 2, sau khi sửa `/healthz` để CI deploy không phụ thuộc bảng approval:
+160 passed in 385.11s (0:06:25)
+TOTAL 5106 stmts, 1066 miss, 79%
 Failed: 0
 
 Baseline trước khi sửa: 147 passed, coverage 79%.

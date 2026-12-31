@@ -58,7 +58,9 @@ Chi tiết: [metrics-clarification.md](metrics-clarification.md).
 
 ### Kiểm thử lại
 
-Ngày 31/12/2026: 159 passed, 0 failed. Coverage 79%. Bandit `-ll` không có finding Medium/High. pip-audit không có lỗ hổng đã biết. Secret scan sạch.
+Ngày 31/12/2026: lần 1 là 159 passed. Sau khi sửa `/healthz` cho CI deploy, lần 2 là 160 passed, 0 failed. Coverage 79%. Bandit `-ll` không có finding Medium/High. pip-audit không có lỗ hổng đã biết. Secret scan sạch.
+
+GitHub Actions lần push đầu: Portal required checks đạt, deploy health check lỗi. Nhóm `application` và `main` đạt. Chi tiết: [regression-test-results.md](regression-test-results.md).
 
 Baseline trước sửa: 147 passed, coverage 79%.
 
@@ -73,7 +75,7 @@ Giữ U01–U08. Ngày 31/12 không tổ chức phiên bổ sung. Hạn chế: [
 | Ngày | Công việc | Số giờ | Kết quả |
 | --- | --- | --- | --- |
 | 30/12 | UAT, giải trình, báo cáo tuần 15 | 6,5 giờ (ước tính) | Hồ sơ ngày 30/12 |
-| 31/12 | Sửa Approval, Webhook, Timeout, test, tài liệu, kiểm thử lại | 8 giờ (ước tính) | 159 passed. Lab DOWN nên chưa UAT bổ sung |
+| 31/12 | Sửa Approval, Webhook, Timeout, test, tài liệu, kiểm thử lại | 8 giờ (ước tính) | 160 passed. Lab DOWN nên chưa UAT bổ sung |
 | | **Tổng tuần 15** | **14,5 giờ (ước tính)** | Chưa gồm slide |
 
 Bảng đầy đủ: [work-hours.md](work-hours.md).

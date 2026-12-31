@@ -95,12 +95,17 @@ def create_app(test_config=None):
     def healthz():
         try:
             db.session.execute(text("SELECT 1"))
-            from app.services.approval import expire_pending
-
-            expire_pending()
             database = "ok"
         except Exception:
             database = "error"
+        if database == "ok":
+            try:
+                from app.services.approval import expire_pending
+
+                expire_pending()
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Approval expiry sweep failed")
         body = {"status": "ok" if database == "ok" else "degraded", "database": database}
         return jsonify(body), 200 if database == "ok" else 503
 

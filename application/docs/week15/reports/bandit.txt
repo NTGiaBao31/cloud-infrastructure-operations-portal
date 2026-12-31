@@ -1,9 +1,16 @@
 Ngày chạy: 31/12/2026
 Lệnh: bandit -r app -ll
 
-Kết quả:
+Lần 1:
 No issues identified.
 Total lines of code: 8909
 Medium: 0
 High: 0
 Low: 6 (không hiện vì -ll chỉ báo từ Medium)
+
+Lần 2, sau khi sửa `/healthz`:
+No issues identified.
+Total lines of code: 8914
+Medium: 0
+High: 0
+Low: 6

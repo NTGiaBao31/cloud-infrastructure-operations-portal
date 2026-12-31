@@ -17,14 +17,24 @@ python scripts/secret_scan.py
 
 | Hạng mục | Ngày kiểm tra | Baseline trước sửa | Kết quả mới |
 | --- | --- | --- | --- |
-| Pytest | 31/12/2026 | 147 passed | 159 passed, 0 failed |
-| Coverage `app` | 31/12/2026 | 79% | 79% (5101 stmts, 1066 miss) |
+| Pytest lần 1 | 31/12/2026 | 147 passed | 159 passed, 0 failed |
+| Pytest lần 2 sau sửa `/healthz` | 31/12/2026 | 147 passed | 160 passed, 0 failed |
+| Coverage `app` | 31/12/2026 | 79% | 79% (5106 stmts, 1066 miss ở lần 2) |
 | Bandit `-ll` | 31/12/2026 | Không ghi lại trong baseline tuần này | No issues identified. Medium 0, High 0 |
 | pip-audit | 31/12/2026 | Không ghi lại trong baseline tuần này | No known vulnerabilities found |
 | Secret scan | 31/12/2026 | Không ghi lại trong baseline tuần này | No credential patterns in tracked files |
-| GitHub Actions | 31/12/2026 | Điền sau push | Điền sau push |
 
-12 test mới nằm ở `tests/test_week15.py`: Separation of Duties, webhook token, approval timeout, Maintenance Mode.
+13 test mới nằm ở `tests/test_week15.py`: Separation of Duties, webhook token, approval timeout, Maintenance Mode, `/healthz`.
+
+## GitHub Actions lần push đầu
+
+| Repo | Commit | Ngày | Kết quả | Link |
+| --- | --- | --- | --- | --- |
+| Portal `main` | `712b585` | 31/12/2026 | Required checks success. Deploy health check failed vì `/healthz` gọi `expire_pending()` khi CI chưa có bảng approval | https://github.com/NTGiaBao31/cloud-infrastructure-operations-portal/actions/runs/52957362585 |
+| Nhóm `application` | `c826e32` | 31/12/2026 | Success | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/actions/runs/52957320236 |
+| Nhóm `main` | `5152b4f` | 31/12/2026 | Success. Lần này `main` mới nhận tài liệu; mã Application trên `main` vẫn là bản trước khi sửa health check | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/actions/runs/52957486318 |
+
+Đã sửa `/healthz`: nếu database trả lời thì vẫn HTTP 200 khi vòng hết hạn chưa chạy được. Kết quả Actions sau commit sửa health check điền bên dưới nếu đã có.
 
 File thô:
 

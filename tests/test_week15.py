@@ -276,6 +276,16 @@ def test_expired_request_cannot_be_approved_and_creates_no_job(seeded, client, m
         assert audit is not None
 
 
+def test_healthz_stays_ok_when_expiry_sweep_fails(client, monkeypatch):
+    monkeypatch.setattr(
+        "app.services.approval.expire_pending",
+        lambda: (_ for _ in ()).throw(RuntimeError("approval table is not ready")),
+    )
+    health = client.get("/healthz")
+    assert health.status_code == 200
+    assert health.get_json()["database"] == "ok"
+
+
 def test_healthz_expires_pending_requests_without_opening_the_approval_page(seeded, client):
     login(client, "operator")
     with seeded.app_context():
