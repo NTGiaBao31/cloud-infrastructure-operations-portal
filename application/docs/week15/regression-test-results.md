@@ -34,7 +34,15 @@ python scripts/secret_scan.py
 | Nhóm `application` | `c826e32` | 31/12/2026 | Success | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/actions/runs/52957320236 |
 | Nhóm `main` | `5152b4f` | 31/12/2026 | Success. Lần này `main` mới nhận tài liệu; mã Application trên `main` vẫn là bản trước khi sửa health check | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/actions/runs/52957486318 |
 
-Đã sửa `/healthz`: nếu database trả lời thì vẫn HTTP 200 khi vòng hết hạn chưa chạy được. Kết quả Actions sau commit sửa health check điền bên dưới nếu đã có.
+Đã sửa `/healthz`: nếu database trả lời thì vẫn HTTP 200 khi vòng hết hạn chưa chạy được.
+
+## GitHub Actions sau khi sửa `/healthz`
+
+| Repo | Commit | Ngày | Kết quả | Link |
+| --- | --- | --- | --- | --- |
+| Portal `main` | `af4fc20` | 31/12/2026 | Success. Required checks và deploy health check đều đạt | https://github.com/NTGiaBao31/cloud-infrastructure-operations-portal/actions/runs/52960176807 |
+| Nhóm `application` | `30e0d94` | 31/12/2026 | Success | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/actions/runs/52960144010 |
+| Nhóm `main` | `36485e2` | 31/12/2026 | Success | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/actions/runs/52960178329 |
 
 File thô:
 

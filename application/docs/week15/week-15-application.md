@@ -60,7 +60,7 @@ Chi tiết: [metrics-clarification.md](metrics-clarification.md).
 
 Ngày 31/12/2026: lần 1 là 159 passed. Sau khi sửa `/healthz` cho CI deploy, lần 2 là 160 passed, 0 failed. Coverage 79%. Bandit `-ll` không có finding Medium/High. pip-audit không có lỗ hổng đã biết. Secret scan sạch.
 
-GitHub Actions lần push đầu: Portal required checks đạt, deploy health check lỗi. Nhóm `application` và `main` đạt. Chi tiết: [regression-test-results.md](regression-test-results.md).
+GitHub Actions lần push đầu: Portal required checks đạt, deploy health check lỗi. Sau khi sửa `/healthz`, Portal, nhóm `application` và nhóm `main` đều đạt. Chi tiết: [regression-test-results.md](regression-test-results.md).
 
 Baseline trước sửa: 147 passed, coverage 79%.
 
@@ -82,7 +82,14 @@ Bảng đầy đủ: [work-hours.md](work-hours.md).
 
 ## GitHub
 
-Điền link sau commit.
+| Kết quả | Link | Commit |
+| --- | --- | --- |
+| Hồ sơ tuần 15 trên repo nhóm, nhánh `main` | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/tree/36485e22c7ec7fb7b33ed49d43524530d8200270/application/docs/week15 | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/commit/36485e22c7ec7fb7b33ed49d43524530d8200270 |
+| Mã và hồ sơ tuần 15 trên repo nhóm, nhánh `application` | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/tree/30e0d9433784ec4192afc29a323675462b03ffc9/application | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/commit/30e0d9433784ec4192afc29a323675462b03ffc9 |
+| Mã và hồ sơ tuần 15 trên repo cá nhân | https://github.com/NTGiaBao31/cloud-infrastructure-operations-portal/tree/af4fc20a33978d69d37f256972861d519e70ddb0 | https://github.com/NTGiaBao31/cloud-infrastructure-operations-portal/commit/af4fc20a33978d69d37f256972861d519e70ddb0 |
+| Actions Portal sau sửa `/healthz` | https://github.com/NTGiaBao31/cloud-infrastructure-operations-portal/actions/runs/52960176807 | `af4fc20` |
+| Actions nhóm `application` | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/actions/runs/52960144010 | `30e0d94` |
+| Actions nhóm `main` | https://github.com/Cucbong30/cloud-infrastructure-monitoring-automation/actions/runs/52960178329 | `36485e2` |
 
 ## Việc còn lại
 
